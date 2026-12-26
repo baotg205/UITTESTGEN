@@ -1,0 +1,20 @@
+# khóa API và mật khẩu
+.env
+dulieu/mat-khau.json
+
+# môi trường Python
+.venv/
+__pycache__/
+*.pyc
+
+# dữ liệu phát sinh khi chạy
+dulieu/cstt.db
+dulieu/cstt.db-journal
+dulieu/cstt-truoc-khi-dat-lai.db
+kiem_thu/anh/
+
+# file của hệ điều hành và trình soạn thảo
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store

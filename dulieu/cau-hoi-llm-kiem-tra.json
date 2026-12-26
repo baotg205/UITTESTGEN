@@ -1,0 +1,1267 @@
+{
+ "LLM-007": {
+  "mo_hinh": "openai/gpt-oss-120b",
+  "nha_cung_cap": "groq",
+  "ly_do": "Áp dụng kiến thức semaphore (nhận thức 3), yêu cầu tính toán 4 bước (so_buoc 4), chỉ dùng khái niệm semaphore (0.05), không có hình ảnh. Tổng difficulty >0.8.",
+  "ham": {
+   "ham": "GiaTriSemaphore",
+   "khoi_tao": 2,
+   "chuoi": [
+    [
+     "wait",
+     "P1"
+    ],
+    [
+     "wait",
+     "P2"
+    ],
+    [
+     "wait",
+     "P3"
+    ],
+    [
+     "signal",
+     "P4"
+    ],
+    [
+     "wait",
+     "P5"
+    ],
+    [
+     "signal",
+     "P6"
+    ],
+    [
+     "signal",
+     "P7"
+    ]
+   ],
+   "hoi": "gia_tri_va_so_doi"
+  },
+  "de_xuat": [
+   3.0,
+   4.0,
+   1,
+   0
+  ],
+  "slide_co": true,
+  "trung": {
+   "gan": [
+    {
+     "ma": "CK-2021-1-06",
+     "diem": 0.258,
+     "noi_dung": "Lựa chọn nào dưới đây KHÔNG phải là đặc điểm của semaphore?"
+    },
+    {
+     "ma": "CK-1819-2-20",
+     "diem": 0.243,
+     "noi_dung": "Chọn phát biểu ĐÚNG trong các phát biểu dưới đây?"
+    },
+    {
+     "ma": "CK-2324-1-25",
+     "diem": 0.187,
+     "noi_dung": "Chọn phát biểu ĐÚNG về semaphore?"
+    }
+   ],
+   "kieu": "",
+   "nhom": ""
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm GiaTriSemaphore(S = 2, 7 thao tác) cho kết quả: S = 1, 0 tiến trình đang đợi. Chỉ lựa chọn A đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-008": {
+  "mo_hinh": "gemini-3.5-flash-lite",
+  "nha_cung_cap": "gemini",
+  "ly_do": "do kho dat 0,82 vi nhan thuc 3, so buoc 12, code hinh 1, khai niem 1.",
+  "ham": {
+   "ham": "ThayTrang",
+   "giai_thuat": "FIFO",
+   "chuoi": [
+    1,
+    2,
+    3,
+    4,
+    1,
+    2,
+    5,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "so_khung": 3,
+   "hoi": "so_loi_trang",
+   "tai_trang": 0
+  },
+  "de_xuat": [
+   3.0,
+   9,
+   1,
+   1
+  ],
+  "trung": {
+   "gan": [
+    {
+     "ma": "CK-2223-2-16",
+     "diem": 0.381,
+     "noi_dung": "Tại thời điểm tiến trình truy xuất trang nhớ số 7 lần đầu tiên, có tất cả bao nhiêu lỗi trang đã xảy ra (không tính lỗi trang xảy ra khi nạp trang nhớ số 7 vào), nếu sử dụng giải thuật thay thế trang OPT?"
+    },
+    {
+     "ma": "CK-2223-2-15",
+     "diem": 0.337,
+     "noi_dung": "Tại thời điểm tiến trình truy xuất trang nhớ số 5 lần đầu tiên, trang nhớ nào sẽ được chọn làm trang hy sinh (victim page), nếu sử dụng giải thuật thay thế trang LRU?"
+    },
+    {
+     "ma": "CK-2122-2-04",
+     "diem": 0.26,
+     "noi_dung": "Xét một hệ thống có bộ nhớ được cấp phát theo cơ chế phân trang với kích thước trang và khung trang là 2048 byte. Biết các trang 1, 2, 3, 4 của bộ nhớ ảo lần lượt được nạp vào khung trang 3, 6, 5, 1 của bộ nhớ vật lý. Hỏ"
+    }
+   ],
+   "kieu": "Cùng kiểu bài \"đếm lỗi trang\" với CK-2223-2-16, chỉ khác số liệu.",
+   "nhom": "CK-2223-2-16",
+   "xac_nhan": "TV1"
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm ThayTrang(FIFO, 3 khung) cho kết quả: 9 lỗi trang. Chỉ lựa chọn A đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-011": {
+  "mo_hinh": "gemini-3.5-flash-lite",
+  "nha_cung_cap": "gemini",
+  "ly_do": "do kho dat 0,82 vi nhan thuc 3, so buoc 7, code hinh 1, khai niem 1.",
+  "ham": {
+   "ham": "ThayTrang",
+   "giai_thuat": "FIFO",
+   "chuoi": [
+    1,
+    2,
+    3,
+    4,
+    2,
+    1,
+    5,
+    3,
+    2,
+    4,
+    6,
+    2
+   ],
+   "so_khung": 3,
+   "hoi": "trang_hy_sinh",
+   "tai_trang": 5
+  },
+  "de_xuat": [
+   3.0,
+   7.0,
+   1,
+   1
+  ],
+  "trung": {
+   "gan": [
+    {
+     "ma": "CK-2223-2-15",
+     "diem": 0.393,
+     "noi_dung": "Tại thời điểm tiến trình truy xuất trang nhớ số 5 lần đầu tiên, trang nhớ nào sẽ được chọn làm trang hy sinh (victim page), nếu sử dụng giải thuật thay thế trang LRU?"
+    },
+    {
+     "ma": "LLM-008",
+     "diem": 0.651,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, có tất cả bao nhiêu lỗi trang?"
+    },
+    {
+     "ma": "CK-2223-2-16",
+     "diem": 0.355,
+     "noi_dung": "Tại thời điểm tiến trình truy xuất trang nhớ số 7 lần đầu tiên, có tất cả bao nhiêu lỗi trang đã xảy ra (không tính lỗi trang xảy ra khi nạp trang nhớ số 7 vào), nếu sử dụng giải thuật thay thế trang OPT?"
+    }
+   ],
+   "kieu": "Cùng kiểu bài \"tìm trang hy sinh\" với CK-2223-2-15, chỉ khác số liệu.",
+   "nhom": "CK-2223-2-15",
+   "xac_nhan": "TV1"
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm ThayTrang(FIFO, 3 khung) cho kết quả: thay trang 3. Chỉ lựa chọn C đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-012": {
+  "mo_hinh": "gemini-3.5-flash-lite",
+  "nha_cung_cap": "gemini",
+  "ly_do": "do kho dat 0,82 vi nhan thuc 3, so buoc 12, code hinh 1, khai niem 1.",
+  "ham": {
+   "ham": "ThayTrang",
+   "giai_thuat": "LRU",
+   "chuoi": [
+    1,
+    2,
+    3,
+    4,
+    1,
+    2,
+    5,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "so_khung": 3,
+   "hoi": "khung_trang",
+   "tai_trang": 0
+  },
+  "de_xuat": [
+   3.0,
+   9,
+   1,
+   1
+  ],
+  "trung": {
+   "gan": [
+    {
+     "ma": "LLM-008",
+     "diem": 0.675,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, có tất cả bao nhiêu lỗi trang?"
+    },
+    {
+     "ma": "LLM-011",
+     "diem": 0.615,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, khi truy xuất trang 5 lần đầu tiên thì trang nào bị thay?"
+    },
+    {
+     "ma": "CK-2223-2-15",
+     "diem": 0.347,
+     "noi_dung": "Tại thời điểm tiến trình truy xuất trang nhớ số 5 lần đầu tiên, trang nhớ nào sẽ được chọn làm trang hy sinh (victim page), nếu sử dụng giải thuật thay thế trang LRU?"
+    }
+   ],
+   "kieu": "",
+   "nhom": "",
+   "xac_nhan": "TV1"
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm ThayTrang(LRU, 3 khung) cho kết quả: còn các trang 3, 4, 5. Chỉ lựa chọn A đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-018": {
+  "mo_hinh": "Claude Opus 5.6",
+  "nha_cung_cap": "claude",
+  "ly_do": "",
+  "ham": {
+   "ham": "MoPhongDongBo",
+   "hoi": "khong_in_duoc",
+   "semaphore": {
+    "S": 0,
+    "Q": 0
+   },
+   "tien_trinh": {
+    "P1": [
+     [
+      "in",
+      "A"
+     ],
+     [
+      "signal",
+      "S"
+     ],
+     [
+      "in",
+      "B"
+     ]
+    ],
+    "P2": [
+     [
+      "wait",
+      "S"
+     ],
+     [
+      "in",
+      "C"
+     ],
+     [
+      "signal",
+      "Q"
+     ]
+    ],
+    "P3": [
+     [
+      "in",
+      "D"
+     ],
+     [
+      "wait",
+      "Q"
+     ],
+     [
+      "in",
+      "E"
+     ]
+    ]
+   }
+  },
+  "de_xuat": [
+   3.0,
+   5.0,
+   2.0,
+   1
+  ],
+  "san": "S01",
+  "trung": {
+   "gan": [
+    {
+     "ma": "LLM-007",
+     "diem": 0.134,
+     "noi_dung": "Cho semaphore S khởi tạo với giá trị S = 2. Theo thứ tự các thao tác sau, giá trị cuối cùng của S và số tiến trình đang chờ là bao nhiêu?"
+    },
+    {
+     "ma": "GK-1819-1-15",
+     "diem": 0.097,
+     "noi_dung": "Cho đoạn code chương trình sau: Giả sử u, v là các giá trị được in ra bởi process cha, và x, y là các giá trị được in ra bởi process con. Lựa chọn nào sau đây là đúng."
+    },
+    {
+     "ma": "GK-2122-2-10",
+     "diem": 0.094,
+     "noi_dung": "Khi chạy đoạn chương trình trên, bao nhiêu từ hi sẽ được in ra?"
+    }
+   ],
+   "kieu": "",
+   "nhom": ""
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm MoPhongDongBo(3 tiến trình) cho kết quả: 11 chuỗi in được. Chỉ lựa chọn A đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-019": {
+  "mo_hinh": "Claude Opus 5.6",
+  "nha_cung_cap": "claude",
+  "ly_do": "",
+  "ham": {
+   "ham": "MoPhongDongBo",
+   "hoi": "khoi_tao",
+   "dich": "ABAB",
+   "semaphore": {
+    "S": 1,
+    "Q": 0
+   },
+   "tien_trinh": {
+    "P1": [
+     [
+      "wait",
+      "S"
+     ],
+     [
+      "in",
+      "A"
+     ],
+     [
+      "signal",
+      "Q"
+     ],
+     [
+      "wait",
+      "S"
+     ],
+     [
+      "in",
+      "A"
+     ],
+     [
+      "signal",
+      "Q"
+     ]
+    ],
+    "P2": [
+     [
+      "wait",
+      "Q"
+     ],
+     [
+      "in",
+      "B"
+     ],
+     [
+      "signal",
+      "S"
+     ],
+     [
+      "wait",
+      "Q"
+     ],
+     [
+      "in",
+      "B"
+     ],
+     [
+      "signal",
+      "S"
+     ]
+    ]
+   }
+  },
+  "de_xuat": [
+   3.0,
+   5.0,
+   2.0,
+   1
+  ],
+  "san": "S02",
+  "trung": {
+   "gan": [
+    {
+     "ma": "LLM-018",
+     "diem": 0.296,
+     "noi_dung": "Một ứng dụng xử lý ảnh có ba tiến trình. P1 chụp ảnh (in A) rồi lưu bản gốc (in B). P2 chỉ lọc nhiễu (in C) sau khi có ảnh. P3 mở khung xem trước (in D) và chỉ hiển thị (in E) sau khi P2 lọc xong. Mỗi tiến trình chạy một"
+    },
+    {
+     "ma": "LLM-007",
+     "diem": 0.234,
+     "noi_dung": "Cho semaphore S khởi tạo với giá trị S = 2. Theo thứ tự các thao tác sau, giá trị cuối cùng của S và số tiến trình đang chờ là bao nhiêu?"
+    },
+    {
+     "ma": "CK-1819-2-20",
+     "diem": 0.181,
+     "noi_dung": "Chọn phát biểu ĐÚNG trong các phát biểu dưới đây?"
+    }
+   ],
+   "kieu": "",
+   "nhom": ""
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm MoPhongDongBo(2 tiến trình) cho kết quả: S = 1, Q = 0. Chỉ lựa chọn B đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-020": {
+  "mo_hinh": "Claude Opus 5.6",
+  "nha_cung_cap": "claude",
+  "ly_do": "",
+  "ham": {
+   "ham": "MoPhongDongBo",
+   "hoi": "gia_tri_cuoi",
+   "semaphore": {},
+   "bien": {
+    "ve": 10
+   },
+   "tien_trinh": {
+    "P1": [
+     [
+      "load",
+      "ve"
+     ],
+     [
+      "add",
+      3
+     ],
+     [
+      "store",
+      "ve"
+     ]
+    ],
+    "P2": [
+     [
+      "load",
+      "ve"
+     ],
+     [
+      "add",
+      -2
+     ],
+     [
+      "store",
+      "ve"
+     ]
+    ]
+   }
+  },
+  "de_xuat": [
+   3.0,
+   5.0,
+   2.0,
+   1
+  ],
+  "san": "S03",
+  "trung": {
+   "gan": [
+    {
+     "ma": "CK-2324-1-01",
+     "diem": 0.075,
+     "noi_dung": "Trong các điều kiện để xảy ra deadlock, loại trừ tương hỗ là tình trạng như thế nào?"
+    },
+    {
+     "ma": "LLM-008",
+     "diem": 0.073,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, có tất cả bao nhiêu lỗi trang?"
+    },
+    {
+     "ma": "LLM-018",
+     "diem": 0.065,
+     "noi_dung": "Một ứng dụng xử lý ảnh có ba tiến trình. P1 chụp ảnh (in A) rồi lưu bản gốc (in B). P2 chỉ lọc nhiễu (in C) sau khi có ảnh. P3 mở khung xem trước (in D) và chỉ hiển thị (in E) sau khi P2 lọc xong. Mỗi tiến trình chạy một"
+    }
+   ],
+   "kieu": "",
+   "nhom": ""
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm MoPhongDongBo(2 tiến trình) cho kết quả: các giá trị 8, 11, 13. Chỉ lựa chọn D đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-021": {
+  "mo_hinh": "Claude Opus 5.6",
+  "nha_cung_cap": "claude",
+  "ly_do": "",
+  "ham": {
+   "ham": "MoPhongDongBo",
+   "hoi": "het_deadlock",
+   "semaphore": {
+    "S": 1,
+    "Q": 1
+   },
+   "tien_trinh": {
+    "P1": [
+     [
+      "wait",
+      "S"
+     ],
+     [
+      "wait",
+      "Q"
+     ],
+     [
+      "signal",
+      "Q"
+     ],
+     [
+      "signal",
+      "S"
+     ]
+    ],
+    "P2": [
+     [
+      "wait",
+      "Q"
+     ],
+     [
+      "wait",
+      "S"
+     ],
+     [
+      "signal",
+      "S"
+     ],
+     [
+      "signal",
+      "Q"
+     ]
+    ],
+    "P3": [
+     [
+      "wait",
+      "S"
+     ],
+     [
+      "wait",
+      "Q"
+     ],
+     [
+      "signal",
+      "Q"
+     ],
+     [
+      "signal",
+      "S"
+     ]
+    ]
+   },
+   "doi": [
+    [
+     "P1",
+     0,
+     1
+    ],
+    [
+     "P2",
+     0,
+     1
+    ],
+    [
+     "P3",
+     0,
+     1
+    ],
+    [
+     "P2",
+     2,
+     3
+    ]
+   ]
+  },
+  "de_xuat": [
+   3.0,
+   5.0,
+   2.0,
+   1
+  ],
+  "san": "S04",
+  "trung": {
+   "gan": [
+    {
+     "ma": "LLM-019",
+     "diem": 0.27,
+     "noi_dung": "Hai cánh tay robot thay phiên đặt linh kiện lên cùng một băng chuyền. P1 đặt loại A, P2 đặt loại B, mỗi bên làm hai lần. Người lập trình đã viết các lệnh wait, signal nhưng quên ghi giá trị khởi tạo. Phải khởi tạo các se"
+    },
+    {
+     "ma": "LLM-007",
+     "diem": 0.222,
+     "noi_dung": "Cho semaphore S khởi tạo với giá trị S = 2. Theo thứ tự các thao tác sau, giá trị cuối cùng của S và số tiến trình đang chờ là bao nhiêu?"
+    },
+    {
+     "ma": "CK-1819-2-20",
+     "diem": 0.197,
+     "noi_dung": "Chọn phát biểu ĐÚNG trong các phát biểu dưới đây?"
+    }
+   ],
+   "kieu": "",
+   "nhom": ""
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm MoPhongDongBo(3 tiến trình) cho kết quả: cách làm hết deadlock là trong P2, đổi chỗ wait(Q) và wait(S). Chỉ lựa chọn D đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-022": {
+  "mo_hinh": "Claude Opus 5.6",
+  "nha_cung_cap": "claude",
+  "ly_do": "",
+  "ham": {
+   "ham": "ThayTrang",
+   "hoi": "so_sanh",
+   "so_khung": 3,
+   "chuoi": [
+    5,
+    1,
+    2,
+    3,
+    1,
+    2,
+    6,
+    3,
+    4,
+    6,
+    2,
+    1
+   ]
+  },
+  "de_xuat": [
+   3.0,
+   5.0,
+   3.0,
+   1
+  ],
+  "san": "S05",
+  "trung": {
+   "gan": [
+    {
+     "ma": "LLM-011",
+     "diem": 0.332,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, khi truy xuất trang 5 lần đầu tiên thì trang nào bị thay?"
+    },
+    {
+     "ma": "LLM-008",
+     "diem": 0.325,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, có tất cả bao nhiêu lỗi trang?"
+    },
+    {
+     "ma": "LLM-012",
+     "diem": 0.279,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật LRU, sau khi xong cả chuỗi thì trong các khung còn những trang nào?"
+    }
+   ],
+   "kieu": "",
+   "nhom": ""
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm ThayTrang(FIFO, LRU, OPT, 3 khung) cho kết quả: FIFO 8, LRU 9, OPT 7. Chỉ lựa chọn D đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-023": {
+  "mo_hinh": "Claude Opus 5.6",
+  "nha_cung_cap": "claude",
+  "ly_do": "",
+  "ham": {
+   "ham": "ThayTrang",
+   "hoi": "them_khung",
+   "giai_thuat": "FIFO",
+   "so_khung": 3,
+   "so_khung_moi": 4,
+   "chuoi": [
+    2,
+    4,
+    5,
+    3,
+    2,
+    4,
+    1,
+    2,
+    4,
+    6,
+    5,
+    1
+   ]
+  },
+  "de_xuat": [
+   3.0,
+   5.0,
+   2.0,
+   1
+  ],
+  "san": "S06",
+  "trung": {
+   "gan": [
+    {
+     "ma": "LLM-008",
+     "diem": 0.346,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, có tất cả bao nhiêu lỗi trang?"
+    },
+    {
+     "ma": "LLM-011",
+     "diem": 0.329,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, khi truy xuất trang 5 lần đầu tiên thì trang nào bị thay?"
+    },
+    {
+     "ma": "LLM-012",
+     "diem": 0.291,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật LRU, sau khi xong cả chuỗi thì trong các khung còn những trang nào?"
+    }
+   ],
+   "kieu": "",
+   "nhom": ""
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm ThayTrang(FIFO, 3 và 4 khung) cho kết quả: tăng từ 9 lên 10. Chỉ lựa chọn B đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-024": {
+  "mo_hinh": "Claude Opus 5.6",
+  "nha_cung_cap": "claude",
+  "ly_do": "",
+  "ham": {
+   "ham": "ThayTrang",
+   "hoi": "khung_nho_nhat",
+   "giai_thuat": "LRU",
+   "toi_da": 7,
+   "chuoi": [
+    2,
+    6,
+    5,
+    4,
+    2,
+    1,
+    3,
+    1,
+    2,
+    1,
+    5,
+    3
+   ]
+  },
+  "de_xuat": [
+   3.0,
+   5.0,
+   2.0,
+   1
+  ],
+  "san": "S07",
+  "trung": {
+   "gan": [
+    {
+     "ma": "LLM-011",
+     "diem": 0.348,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, khi truy xuất trang 5 lần đầu tiên thì trang nào bị thay?"
+    },
+    {
+     "ma": "LLM-012",
+     "diem": 0.33,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật LRU, sau khi xong cả chuỗi thì trong các khung còn những trang nào?"
+    },
+    {
+     "ma": "LLM-008",
+     "diem": 0.313,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, có tất cả bao nhiêu lỗi trang?"
+    }
+   ],
+   "kieu": "",
+   "nhom": ""
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm ThayTrang(LRU, 1 đến 7 khung) cho kết quả: 4 khung trang. Chỉ lựa chọn B đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-025": {
+  "mo_hinh": "Claude Opus 5.6",
+  "nha_cung_cap": "claude",
+  "ly_do": "",
+  "ham": {
+   "ham": "TapLamViec",
+   "hoi": "thrashing",
+   "delta": 5,
+   "so_khung": 8,
+   "tien_trinh": {
+    "P1": [
+     1,
+     2,
+     3,
+     4,
+     2,
+     2,
+     3,
+     2,
+     3
+    ],
+    "P2": [
+     7,
+     8,
+     5,
+     6,
+     7,
+     8,
+     6,
+     5,
+     7
+    ],
+    "P3": [
+     1,
+     1,
+     4,
+     9,
+     3,
+     4,
+     9,
+     4,
+     3
+    ]
+   }
+  },
+  "de_xuat": [
+   3.0,
+   5.0,
+   2.0,
+   1
+  ],
+  "san": "S08",
+  "trung": {
+   "gan": [
+    {
+     "ma": "LLM-008",
+     "diem": 0.209,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, có tất cả bao nhiêu lỗi trang?"
+    },
+    {
+     "ma": "CK-2223-2-16",
+     "diem": 0.202,
+     "noi_dung": "Tại thời điểm tiến trình truy xuất trang nhớ số 7 lần đầu tiên, có tất cả bao nhiêu lỗi trang đã xảy ra (không tính lỗi trang xảy ra khi nạp trang nhớ số 7 vào), nếu sử dụng giải thuật thay thế trang OPT?"
+    },
+    {
+     "ma": "LLM-011",
+     "diem": 0.2,
+     "noi_dung": "Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, khi truy xuất trang 5 lần đầu tiên thì trang nào bị thay?"
+    }
+   ],
+   "kieu": "",
+   "nhom": ""
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm TapLamViec(Δ = 5) cho kết quả: D = 9, có thrashing. Chỉ lựa chọn C đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-027": {
+  "mo_hinh": "Claude Opus 5.6",
+  "nha_cung_cap": "claude",
+  "ly_do": "Áp dụng quy ước bit chế độ vào một chuỗi hoạt động cụ thể.",
+  "ham": null,
+  "de_xuat": [
+   3.0,
+   0,
+   2.0,
+   0
+  ],
+  "san": "S10",
+  "trung": {
+   "gan": [
+    {
+     "ma": "GK-1718-2-05",
+     "diem": 0.148,
+     "noi_dung": "Để giao tiếp giữa tiến trình và hệ điều hành thì dùng:"
+    },
+    {
+     "ma": "GK-2223-1-08",
+     "diem": 0.138,
+     "noi_dung": "Chọn phát biểu SAI trong các phát biểu sau đây?"
+    },
+    {
+     "ma": "LLM-007",
+     "diem": 0.128,
+     "noi_dung": "Cho semaphore S khởi tạo với giá trị S = 2. Theo thứ tự các thao tác sau, giá trị cuối cùng của S và số tiến trình đang chờ là bao nhiêu?"
+    }
+   ],
+   "kieu": "",
+   "nhom": null
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "LLM giải lại",
+   "mo_hinh": "openai/gpt-oss-120b",
+   "cung_ben": false,
+   "can_cu": true,
+   "nhan_thuc": 2,
+   "cau": "openai/gpt-oss-120b giải lại mà không thấy đáp án, chọn B, khớp đáp án B. Trang slide có căn cứ. Slide nêu rõ bit chế độ = 1 khi chạy mã người dùng và = 0 khi chạy mã hạt nhân; do đó các giai đoạn 'đang cộng' (user), 'hệ điều hành đang ghi' (kernel), 'cộng tiếp' (user) tương ứng 1,0,1.",
+   "dat": true
+  }
+ },
+ "LLM-028": {
+  "mo_hinh": "Claude Opus 5.6",
+  "nha_cung_cap": "claude",
+  "ly_do": "Phải xét từng phương án theo hai yêu cầu cùng lúc.",
+  "ham": null,
+  "de_xuat": [
+   3.0,
+   0,
+   2.0,
+   0
+  ],
+  "san": "S11",
+  "trung": {
+   "gan": [
+    {
+     "ma": "GK-2526-1-03",
+     "diem": 0.254,
+     "noi_dung": "Chọn phát biểu ĐÚNG về hệ thống đa bộ xử lý?"
+    },
+    {
+     "ma": "GK-2223-1-10",
+     "diem": 0.212,
+     "noi_dung": "Cho các đặc điểm sau: Hai hoặc nhiều bộ xử lý cùng chia sẻ một bộ nhớ. Được phân thành hai loại là đa xử lý đối xứng và đa xử lý bất đối xứng. Các đặc điểm này là của loại hệ thống nào dưới đây?"
+    },
+    {
+     "ma": "GK-2425-2-01",
+     "diem": 0.187,
+     "noi_dung": "Ý nào sau là đúng khi nói về đa xử lý bất đối xứng trong định thời đa bộ xử lý?"
+    }
+   ],
+   "kieu": "",
+   "nhom": null
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "LLM giải lại",
+   "mo_hinh": "openai/gpt-oss-120b",
+   "cung_ben": false,
+   "can_cu": true,
+   "nhan_thuc": 2,
+   "cau": "openai/gpt-oss-120b giải lại mà không thấy đáp án, chọn C, khớp đáp án C. Trang slide có căn cứ. Slide mô tả symmetric clustering là nhiều nút chạy ứng dụng đồng thời và vẫn cung cấp high‑availability khi một nút hỏng, đáp ứng cả hai yêu cầu.",
+   "dat": true
+  }
+ },
+ "LLM-030": {
+  "mo_hinh": "Claude Opus 5.6",
+  "nha_cung_cap": "claude",
+  "ly_do": "Phải loại trừ từng phương pháp theo ràng buộc của tình huống.",
+  "ham": null,
+  "de_xuat": [
+   3.0,
+   0,
+   1,
+   0
+  ],
+  "san": "S13",
+  "trung": {
+   "gan": [
+    {
+     "ma": "GK-2021-2-07",
+     "diem": 0.266,
+     "noi_dung": "Lựa chọn nào dưới đây KHÔNG phải là phương pháp truyền tham số khi sử dụng lời gọi hệ thống?"
+    },
+    {
+     "ma": "GK-2122-2-08",
+     "diem": 0.237,
+     "noi_dung": "Chọn phát biểu SAI trong các phát biểu sau đây?"
+    },
+    {
+     "ma": "GK-2425-2-12",
+     "diem": 0.231,
+     "noi_dung": "Khi sử dụng lời gọi hệ thống, tiến trình KHÔNG thể truyền tham số qua cơ chế nào sau đây?"
+    }
+   ],
+   "kieu": "",
+   "nhom": null
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "LLM giải lại",
+   "mo_hinh": "openai/gpt-oss-120b",
+   "cung_ben": false,
+   "can_cu": true,
+   "nhan_thuc": 2,
+   "cau": "openai/gpt-oss-120b giải lại mà không thấy đáp án, chọn B, khớp đáp án B. Trang slide có căn cứ. Slide liệt kê phương pháp truyền qua vùng nhớ và gửi địa chỉ qua thanh ghi, phù hợp khi chỉ có một thanh ghi trống.",
+   "dat": true
+  }
+ },
+ "LLM-031": {
+  "mo_hinh": "Claude Opus 5.6",
+  "nha_cung_cap": "claude",
+  "ly_do": "Phải nhận ra kiểu cấu trúc từ mô tả rồi suy ra cách giao tiếp.",
+  "ham": null,
+  "de_xuat": [
+   3.0,
+   0,
+   2.0,
+   0
+  ],
+  "san": "S14",
+  "trung": {
+   "gan": [
+    {
+     "ma": "GK-2021-2-10",
+     "diem": 0.216,
+     "noi_dung": "Hệ điều hành được xây dựng theo cấu trúc phân lớp (layer) KHÔNG có đặc điểm nào dưới đây?"
+    },
+    {
+     "ma": "GK-2223-1-01",
+     "diem": 0.167,
+     "noi_dung": "Đặc điểm của cấu trúc vi nhân là gì?"
+    },
+    {
+     "ma": "GK-2223-2-01",
+     "diem": 0.161,
+     "noi_dung": "\"Cung cấp giao diện chung đến các trình điều khiển thiết bị” là một trong những chức năng của thành phần nào trong hệ điều hành?"
+    }
+   ],
+   "kieu": "",
+   "nhom": null
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "LLM giải lại",
+   "mo_hinh": "openai/gpt-oss-120b",
+   "cung_ben": false,
+   "can_cu": true,
+   "nhan_thuc": 2,
+   "cau": "openai/gpt-oss-120b giải lại mà không thấy đáp án, chọn D, khớp đáp án D. Trang slide có căn cứ. Slide mô tả microkernel chỉ có quản lý tiến trình, bộ nhớ và giao tiếp, các module người dùng giao tiếp qua cơ chế truyền thông điệp, do đó file system phải gửi thông điệp cho driver.",
+   "dat": true
+  }
+ },
+ "LLM-032": {
+  "mo_hinh": "gemini-3.6-flash",
+  "nha_cung_cap": "gemini",
+  "ly_do": "",
+  "ham": {
+   "ham": "MoPhongDongBo",
+   "hoi": "in_duoc",
+   "semaphore": {
+    "S1": 0,
+    "S2": 0
+   },
+   "tien_trinh": {
+    "P1": [
+     [
+      "in",
+      "A"
+     ],
+     [
+      "signal",
+      "S1"
+     ],
+     [
+      "wait",
+      "S2"
+     ],
+     [
+      "in",
+      "B"
+     ]
+    ],
+    "P2": [
+     [
+      "in",
+      "C"
+     ],
+     [
+      "signal",
+      "S2"
+     ],
+     [
+      "wait",
+      "S1"
+     ],
+     [
+      "in",
+      "D"
+     ]
+    ],
+    "P3": [
+     [
+      "in",
+      "E"
+     ],
+     [
+      "in",
+      "F"
+     ]
+    ]
+   }
+  },
+  "de_xuat": [
+   3.0,
+   5.0,
+   2.0,
+   1
+  ],
+  "trung": {
+   "gan": [
+    {
+     "ma": "LLM-018",
+     "diem": 0.233,
+     "noi_dung": "Một ứng dụng xử lý ảnh có ba tiến trình. P1 chụp ảnh (in A) rồi lưu bản gốc (in B). P2 chỉ lọc nhiễu (in C) sau khi có ảnh. P3 mở khung xem trước (in D) và chỉ hiển thị (in E) sau khi P2 lọc xong. Mỗi tiến trình chạy một"
+    },
+    {
+     "ma": "LLM-019",
+     "diem": 0.135,
+     "noi_dung": "Hai cánh tay robot thay phiên đặt linh kiện lên cùng một băng chuyền. P1 đặt loại A, P2 đặt loại B, mỗi bên làm hai lần. Người lập trình đã viết các lệnh wait, signal nhưng quên ghi giá trị khởi tạo. Phải khởi tạo các se"
+    },
+    {
+     "ma": "CK-1617-2-12",
+     "diem": 0.109,
+     "noi_dung": "Xét 2 process P1 và P2 thực thi đồng thời, với P1 {A1, B1, C1}; P2 {A2, B2, C2} (tức P1 phải hoàn tất lần lượt 3 lệnh A1, B1, C1; P2 phải hoàn tất lần lượt 3 lệnh A2, B2, C2; và các lệnh này đều là đơn nguyên (atomic)). "
+    }
+   ],
+   "kieu": "Cùng dạng xét thứ tự in có thể xảy ra với LLM-018, nên để chung nhóm.",
+   "nhom": "LLM-018",
+   "xac_nhan": "TV1"
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm MoPhongDongBo(3 tiến trình) cho kết quả: 60 chuỗi in được. Chỉ lựa chọn C đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ },
+ "LLM-033": {
+  "mo_hinh": "gemini-3.6-flash",
+  "nha_cung_cap": "gemini",
+  "ly_do": "",
+  "ham": {
+   "ham": "GiaTriSemaphore",
+   "hoi": "gia_tri",
+   "khoi_tao": 1,
+   "chuoi": [
+    [
+     "wait",
+     "P1"
+    ],
+    [
+     "wait",
+     "P2"
+    ],
+    [
+     "wait",
+     "P3"
+    ],
+    [
+     "signal",
+     "P4"
+    ],
+    [
+     "wait",
+     "P5"
+    ],
+    [
+     "signal",
+     "P6"
+    ],
+    [
+     "wait",
+     "P7"
+    ]
+   ]
+  },
+  "de_xuat": [
+   3.0,
+   5.0,
+   1,
+   1
+  ],
+  "trung": {
+   "gan": [
+    {
+     "ma": "LLM-007",
+     "diem": 0.474,
+     "noi_dung": "Cho semaphore S khởi tạo với giá trị S = 2. Theo thứ tự các thao tác sau, giá trị cuối cùng của S và số tiến trình đang chờ là bao nhiêu?"
+    },
+    {
+     "ma": "LLM-021",
+     "diem": 0.187,
+     "noi_dung": "Ba tiến trình ghi sổ kho cùng cần hai tài nguyên: semaphore S bảo vệ sổ hàng, semaphore Q bảo vệ sổ quỹ. Khi chạy thử, thỉnh thoảng hệ thống đứng yên và không tiến trình nào chạy tiếp được. Đoạn mã dưới đây có thể gây de"
+    },
+    {
+     "ma": "LLM-019",
+     "diem": 0.184,
+     "noi_dung": "Hai cánh tay robot thay phiên đặt linh kiện lên cùng một băng chuyền. P1 đặt loại A, P2 đặt loại B, mỗi bên làm hai lần. Người lập trình đã viết các lệnh wait, signal nhưng quên ghi giá trị khởi tạo. Phải khởi tạo các se"
+    }
+   ],
+   "kieu": "Cùng dạng tính theo một dãy wait, signal với LLM-007, nên để chung nhóm.",
+   "nhom": "LLM-007",
+   "xac_nhan": "TV1"
+  },
+  "dap_an_truoc": [],
+  "dap_an": {
+   "cach": "hàm",
+   "cau": "Hàm GiaTriSemaphore(S = 1, 7 thao tác) cho kết quả: S = -2. Chỉ lựa chọn C đúng.",
+   "sua_duoc": false,
+   "dat": true
+  }
+ }
+}

@@ -1,0 +1,525 @@
+{
+ "mo_hinh": "Claude Opus 5.6",
+ "cau": [
+  {
+   "id": "S01",
+   "chu_de": "CD5",
+   "muc": "khó",
+   "tinh_huong": "Một ứng dụng xử lý ảnh có ba tiến trình. P1 chụp ảnh (in A) rồi lưu bản gốc (in B). P2 chỉ lọc nhiễu (in C) sau khi có ảnh. P3 mở khung xem trước (in D) và chỉ hiển thị (in E) sau khi P2 lọc xong. Mỗi tiến trình chạy một lần.",
+   "kiem_tra": {
+    "ham": "MoPhongDongBo",
+    "hoi": "khong_in_duoc",
+    "semaphore": {
+     "S": 0,
+     "Q": 0
+    },
+    "tien_trinh": {
+     "P1": [
+      [
+       "in",
+       "A"
+      ],
+      [
+       "signal",
+       "S"
+      ],
+      [
+       "in",
+       "B"
+      ]
+     ],
+     "P2": [
+      [
+       "wait",
+       "S"
+      ],
+      [
+       "in",
+       "C"
+      ],
+      [
+       "signal",
+       "Q"
+      ]
+     ],
+     "P3": [
+      [
+       "in",
+       "D"
+      ],
+      [
+       "wait",
+       "Q"
+      ],
+      [
+       "in",
+       "E"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "S02",
+   "chu_de": "CD5",
+   "muc": "khó",
+   "tinh_huong": "Hai cánh tay robot thay phiên đặt linh kiện lên cùng một băng chuyền. P1 đặt loại A, P2 đặt loại B, mỗi bên làm hai lần. Người lập trình đã viết các lệnh wait, signal nhưng quên ghi giá trị khởi tạo.",
+   "kiem_tra": {
+    "ham": "MoPhongDongBo",
+    "hoi": "khoi_tao",
+    "dich": "ABAB",
+    "semaphore": {
+     "S": 1,
+     "Q": 0
+    },
+    "tien_trinh": {
+     "P1": [
+      [
+       "wait",
+       "S"
+      ],
+      [
+       "in",
+       "A"
+      ],
+      [
+       "signal",
+       "Q"
+      ],
+      [
+       "wait",
+       "S"
+      ],
+      [
+       "in",
+       "A"
+      ],
+      [
+       "signal",
+       "Q"
+      ]
+     ],
+     "P2": [
+      [
+       "wait",
+       "Q"
+      ],
+      [
+       "in",
+       "B"
+      ],
+      [
+       "signal",
+       "S"
+      ],
+      [
+       "wait",
+       "Q"
+      ],
+      [
+       "in",
+       "B"
+      ],
+      [
+       "signal",
+       "S"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "S03",
+   "chu_de": "CD5",
+   "muc": "khó",
+   "tinh_huong": "Một trang bán vé giữ số vé còn lại trong biến chia sẻ ve. P1 xử lý một đơn hủy và trả lại 3 vé, cùng lúc đó P2 bán ra 2 vé. Người viết quên bảo vệ biến ve bằng semaphore.",
+   "kiem_tra": {
+    "ham": "MoPhongDongBo",
+    "hoi": "gia_tri_cuoi",
+    "semaphore": {},
+    "bien": {
+     "ve": 10
+    },
+    "tien_trinh": {
+     "P1": [
+      [
+       "load",
+       "ve"
+      ],
+      [
+       "add",
+       3
+      ],
+      [
+       "store",
+       "ve"
+      ]
+     ],
+     "P2": [
+      [
+       "load",
+       "ve"
+      ],
+      [
+       "add",
+       -2
+      ],
+      [
+       "store",
+       "ve"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "S04",
+   "chu_de": "CD5",
+   "muc": "khó",
+   "tinh_huong": "Ba tiến trình ghi sổ kho cùng cần hai tài nguyên: semaphore S bảo vệ sổ hàng, semaphore Q bảo vệ sổ quỹ. Khi chạy thử, thỉnh thoảng hệ thống đứng yên và không tiến trình nào chạy tiếp được.",
+   "kiem_tra": {
+    "ham": "MoPhongDongBo",
+    "hoi": "het_deadlock",
+    "semaphore": {
+     "S": 1,
+     "Q": 1
+    },
+    "tien_trinh": {
+     "P1": [
+      [
+       "wait",
+       "S"
+      ],
+      [
+       "wait",
+       "Q"
+      ],
+      [
+       "signal",
+       "Q"
+      ],
+      [
+       "signal",
+       "S"
+      ]
+     ],
+     "P2": [
+      [
+       "wait",
+       "Q"
+      ],
+      [
+       "wait",
+       "S"
+      ],
+      [
+       "signal",
+       "S"
+      ],
+      [
+       "signal",
+       "Q"
+      ]
+     ],
+     "P3": [
+      [
+       "wait",
+       "S"
+      ],
+      [
+       "wait",
+       "Q"
+      ],
+      [
+       "signal",
+       "Q"
+      ],
+      [
+       "signal",
+       "S"
+      ]
+     ]
+    },
+    "doi": [
+     [
+      "P1",
+      0,
+      1
+     ],
+     [
+      "P2",
+      0,
+      1
+     ],
+     [
+      "P3",
+      0,
+      1
+     ],
+     [
+      "P2",
+      2,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S05",
+   "chu_de": "CD8",
+   "muc": "khó",
+   "tinh_huong": "Nhóm phát triển một ứng dụng bản đồ ghi lại chuỗi truy xuất trang khi người dùng kéo bản đồ qua lại, rồi chạy thử cả ba giải thuật thay trang trên cùng chuỗi đó để chọn giải thuật cho bản chính thức.",
+   "kiem_tra": {
+    "ham": "ThayTrang",
+    "hoi": "so_sanh",
+    "so_khung": 3,
+    "chuoi": [
+     5,
+     1,
+     2,
+     3,
+     1,
+     2,
+     6,
+     3,
+     4,
+     6,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "id": "S06",
+   "chu_de": "CD8",
+   "muc": "khó",
+   "tinh_huong": "Một quản trị viên thấy tiến trình in báo cáo bị nhiều lỗi trang nên quyết định cấp thêm một khung trang, với suy nghĩ rằng càng nhiều khung thì lỗi trang càng ít.",
+   "kiem_tra": {
+    "ham": "ThayTrang",
+    "hoi": "them_khung",
+    "giai_thuat": "FIFO",
+    "so_khung": 3,
+    "so_khung_moi": 4,
+    "chuoi": [
+     2,
+     4,
+     5,
+     3,
+     2,
+     4,
+     1,
+     2,
+     4,
+     6,
+     5,
+     1
+    ]
+   }
+  },
+  {
+   "id": "S07",
+   "chu_de": "CD8",
+   "muc": "khó",
+   "tinh_huong": "Một trạm cảm biến có rất ít bộ nhớ nên phải cấp phát tĩnh số khung trang ngay khi nạp tiến trình. Kỹ sư đã đo được chuỗi truy xuất trang và muốn cấp vừa đủ khung.",
+   "kiem_tra": {
+    "ham": "ThayTrang",
+    "hoi": "khung_nho_nhat",
+    "giai_thuat": "LRU",
+    "toi_da": 7,
+    "chuoi": [
+     2,
+     6,
+     5,
+     4,
+     2,
+     1,
+     3,
+     1,
+     2,
+     1,
+     5,
+     3
+    ]
+   }
+  },
+  {
+   "id": "S08",
+   "chu_de": "CD8",
+   "muc": "khó",
+   "tinh_huong": "Một máy chủ đang chạy đồng thời ba tiến trình: P1 nén tập tin, P2 phục vụ trang web, P3 sao lưu dữ liệu. Máy bắt đầu chậm đi rõ rệt, quản trị viên dùng giải pháp tập làm việc để kiểm tra.",
+   "kiem_tra": {
+    "ham": "TapLamViec",
+    "hoi": "thrashing",
+    "delta": 5,
+    "so_khung": 8,
+    "tien_trinh": {
+     "P1": [
+      1,
+      2,
+      3,
+      4,
+      2,
+      2,
+      3,
+      2,
+      3
+     ],
+     "P2": [
+      7,
+      8,
+      5,
+      6,
+      7,
+      8,
+      6,
+      5,
+      7
+     ],
+     "P3": [
+      1,
+      1,
+      4,
+      9,
+      3,
+      4,
+      9,
+      4,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "id": "S09",
+   "chu_de": "CD1",
+   "muc": "trung bình",
+   "noi_dung": "Một máy có một CPU chạy hai công việc cùng có mặt từ đầu. J1 dùng CPU 20 ms, chờ đọc đĩa 60 ms, rồi dùng CPU thêm 20 ms. J2 chỉ dùng CPU 50 ms. Bỏ qua thời gian chuyển đổi và J1 được chạy trước. Tính đến khi cả hai công việc xong, CPU rảnh tổng cộng bao nhiêu ms nếu hệ thống là đơn chương, và bao nhiêu ms nếu là đa chương?",
+   "lua_chon": {
+    "A": "60 ms và 10 ms",
+    "B": "60 ms và 0 ms",
+    "C": "10 ms và 60 ms",
+    "D": "80 ms và 30 ms"
+   },
+   "dap_an": "A",
+   "loi_giai": "Đơn chương chạy tuần tự: trong 60 ms J1 đọc đĩa, CPU không có việc gì khác nên rảnh 60 ms. Đa chương chuyển sang J2 khi J1 chờ I/O: J1 chạy 0-20, J2 chạy 20-70, J1 đọc đĩa xong ở 80 nên CPU rảnh 70-80, rồi J1 chạy 80-100. CPU chỉ rảnh 10 ms.",
+   "kien_thuc": "KT1.7",
+   "slide": "C1 tr.46, 48",
+   "dang": "D3",
+   "nhan_thuc": 3,
+   "so_buoc": 3,
+   "so_khai_niem": 2,
+   "code_hinh": 0,
+   "ly_do_do_kho": "Phải vẽ dòng thời gian cho hai cách tổ chức rồi so sánh."
+  },
+  {
+   "id": "S10",
+   "chu_de": "CD1",
+   "muc": "trung bình",
+   "noi_dung": "Một chương trình đang cộng dồn các số trong mảng thì gọi lời gọi hệ thống để ghi kết quả ra tập tin. Hệ điều hành ghi xong, chương trình tiếp tục cộng. Bit chế độ lần lượt mang những giá trị nào trong ba giai đoạn: đang cộng, hệ điều hành đang ghi, cộng tiếp?",
+   "lua_chon": {
+    "A": "0, 1, 0",
+    "B": "1, 0, 1",
+    "C": "1, 1, 0",
+    "D": "0, 0, 1"
+   },
+   "dap_an": "B",
+   "loi_giai": "Theo slide, bit chế độ bằng 1 khi thực thi mã người dùng và bằng 0 khi thực thi mã trong hạt nhân. Cộng mảng là mã người dùng (1), ghi tập tin do mã hạt nhân thực hiện (0), rồi quay lại mã người dùng (1).",
+   "kien_thuc": "KT1.8",
+   "slide": "C1 tr.52-53",
+   "dang": "D1",
+   "nhan_thuc": 3,
+   "so_buoc": 0,
+   "so_khai_niem": 2,
+   "code_hinh": 0,
+   "ly_do_do_kho": "Áp dụng quy ước bit chế độ vào một chuỗi hoạt động cụ thể."
+  },
+  {
+   "id": "S11",
+   "chu_de": "CD1",
+   "muc": "trung bình",
+   "noi_dung": "Một bệnh viện cần hệ thống tra cứu hồ sơ thỏa hai yêu cầu: dịch vụ vẫn chạy khi một máy hỏng, và trong lúc bình thường mọi máy đều phải phục vụ tra cứu, không máy nào chỉ đứng chờ. Kiến trúc nào thỏa cả hai yêu cầu?",
+   "lua_chon": {
+    "A": "Hệ thống gom cụm bất đối xứng",
+    "B": "Một máy có nhiều bộ xử lý theo mô hình đa xử lý đối xứng",
+    "C": "Hệ thống gom cụm đối xứng",
+    "D": "Một máy có một bộ xử lý đa dụng kèm các bộ xử lý chuyên biệt"
+   },
+   "dap_an": "C",
+   "loi_giai": "Gom cụm giữ được dịch vụ khi một phần cứng của cụm hỏng. Trong gom cụm đối xứng, nhiều nút cùng chạy ứng dụng và giám sát lẫn nhau. Gom cụm bất đối xứng có một máy ở chế độ hot-standby nên vi phạm yêu cầu thứ hai. Hai phương án còn lại chỉ có một máy, máy hỏng là dịch vụ dừng.",
+   "kien_thuc": "KT1.6",
+   "slide": "C1 tr.41",
+   "dang": "D1",
+   "nhan_thuc": 3,
+   "so_buoc": 0,
+   "so_khai_niem": 2,
+   "code_hinh": 0,
+   "ly_do_do_kho": "Phải xét từng phương án theo hai yêu cầu cùng lúc."
+  },
+  {
+   "id": "S12",
+   "chu_de": "CD2",
+   "muc": "trung bình",
+   "noi_dung": "Một hệ điều hành phân lớp đánh số lớp từ dưới lên: lớp 0 phần cứng, lớp 1 định thời CPU, lớp 2 quản lý bộ nhớ, lớp 3 quản lý I/O, lớp 4 giao tiếp với người dùng. Khi xem lại mã nguồn, lời gọi hàm nào vi phạm nguyên tắc của cấu trúc này?",
+   "lua_chon": {
+    "A": "Hàm nhập xuất ở lớp 3 gọi hàm cấp phát vùng nhớ ở lớp 2",
+    "B": "Hàm cấp phát vùng nhớ ở lớp 2 gọi hàm ghi đĩa ở lớp 3",
+    "C": "Hàm cấp phát vùng nhớ ở lớp 2 gọi hàm định thời ở lớp 1",
+    "D": "Hàm hiển thị ở lớp 4 gọi hàm nhập xuất ở lớp 3"
+   },
+   "dap_an": "B",
+   "loi_giai": "Lớp trên chỉ phụ thuộc lớp dưới, một lớp chỉ được gọi các hàm của lớp dưới. Lớp 2 gọi lên lớp 3 là gọi ngược từ dưới lên nên vi phạm. Ba lời gọi còn lại đều đi từ lớp trên xuống lớp ngay dưới.",
+   "kien_thuc": "KT2.4",
+   "slide": "C2 tr.47",
+   "dang": "D1",
+   "nhan_thuc": 3,
+   "so_buoc": 0,
+   "so_khai_niem": 1,
+   "code_hinh": 0,
+   "ly_do_do_kho": "Áp dụng quy tắc gọi hàm giữa các lớp vào một thiết kế cụ thể."
+  },
+  {
+   "id": "S13",
+   "chu_de": "CD2",
+   "muc": "trung bình",
+   "noi_dung": "Một lời gọi hệ thống mới cần nhận một khối 40 tham số, trong khi tiến trình chỉ còn một thanh ghi trống và không dùng stack. Cách truyền tham số nào phù hợp với các phương pháp đã học?",
+   "lua_chon": {
+    "A": "Lần lượt ghi đè từng tham số vào thanh ghi đó rồi gọi hệ thống một lần",
+    "B": "Đặt 40 tham số vào một vùng nhớ rồi gửi địa chỉ vùng nhớ qua thanh ghi",
+    "C": "Để hệ điều hành tự đọc các biến cục bộ của tiến trình theo tên biến",
+    "D": "Chỉ gửi tham số đầu tiên, các tham số còn lại lấy giá trị mặc định"
+   },
+   "dap_an": "B",
+   "loi_giai": "Slide nêu ba phương pháp: qua thanh ghi, qua một vùng nhớ mà địa chỉ được gửi qua thanh ghi, và qua stack. Một thanh ghi không chứa đủ 40 tham số, stack không được dùng, nên phải đặt chúng vào một vùng nhớ và gửi địa chỉ qua thanh ghi còn trống.",
+   "kien_thuc": "KT2.3",
+   "slide": "C2 tr.37",
+   "dang": "D1",
+   "nhan_thuc": 3,
+   "so_buoc": 0,
+   "so_khai_niem": 1,
+   "code_hinh": 0,
+   "ly_do_do_kho": "Phải loại trừ từng phương pháp theo ràng buộc của tình huống."
+  },
+  {
+   "id": "S14",
+   "chu_de": "CD2",
+   "muc": "trung bình",
+   "noi_dung": "Một nhóm chuyển hệ thống tập tin và trình điều khiển đĩa từ kernel space sang user space, nhân chỉ còn quản lý tiến trình, bộ nhớ và cơ chế giao tiếp. Sau thay đổi này, hệ thống tập tin yêu cầu trình điều khiển đĩa đọc một khối dữ liệu bằng cách nào?",
+   "lua_chon": {
+    "A": "Gọi thẳng hàm của trình điều khiển vì cả hai cùng nằm trong nhân",
+    "B": "Gọi hàm của lớp ngay bên dưới theo thứ tự các lớp",
+    "C": "Dùng giao diện của module nạp được, vì mỗi module là một phần của nhân",
+    "D": "Gửi thông điệp cho trình điều khiển qua cơ chế truyền thông điệp"
+   },
+   "dap_an": "D",
+   "loi_giai": "Đây là cấu trúc vi nhân: chức năng được chuyển từ kernel space sang user space, nhân chỉ giữ chức năng tối thiểu, các user module giao tiếp với nhau qua cơ chế truyền thông điệp. A là cách của cấu trúc monolithic, B của cấu trúc phân lớp, C của cấu trúc modules.",
+   "kien_thuc": "KT2.4",
+   "slide": "C2 tr.48-49",
+   "dang": "D1",
+   "nhan_thuc": 3,
+   "so_buoc": 0,
+   "so_khai_niem": 2,
+   "code_hinh": 0,
+   "ly_do_do_kho": "Phải nhận ra kiểu cấu trúc từ mô tả rồi suy ra cách giao tiếp."
+  }
+ ]
+}

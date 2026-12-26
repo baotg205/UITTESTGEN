@@ -1,0 +1,117 @@
+﻿ma_cau,mon,de_nguon,so_cau_goc,noi_dung,du_lieu_kem,hinh,lua_chon_a,lua_chon_b,lua_chon_c,lua_chon_d,lua_chon_e,lua_chon_f,dap_an,trang_thai_dap_an,loi_giai,nguoi_duyet,chu_de,kien_thuc_lien_quan,slide_doi_chieu,dang_cau,muc_nhan_thuc,so_buoc_tinh,so_khai_niem,co_code_hinh,do_kho,thoi_gian_uoc_luong,trang_thai_cau,nhom_tuong_duong,ghi_chu,tap_danh_gia
+LLM-007,Hệ điều hành,LLM (openai/gpt-oss-120b),,"Cho semaphore S khởi tạo với giá trị S = 2. Theo thứ tự các thao tác sau, giá trị cuối cùng của S và số tiến trình đang chờ là bao nhiêu?","S = 2
+1. P1: wait(S)
+2. P2: wait(S)
+3. P3: wait(S)
+4. P4: signal(S)
+5. P5: wait(S)
+6. P6: signal(S)
+7. P7: signal(S)",,"S = 1, 0 tiến trình đang đợi","S = 0, 1 tiến trình đang đợi","S = -1, 1 tiến trình đang đợi","S = 2, 0 tiến trình đang đợi",,,A,nhóm đã duyệt,"Bắt đầu S=2. P1 wait => S=1; P2 wait => S=0; P3 wait => S=-1 (P3 bị block, queue=[P3]); P4 signal => S=0, S<=0 nên đánh thức P3, queue rỗng; P5 wait => S=-1 (P5 block, queue=[P5]); P6 signal => S=0, S<=0 đánh thức P5, queue rỗng; P7 signal => S=1. Cuối cùng S=1 và không có tiến trình nào đang chờ.",TV1 (2026-12-23),CD5 Đồng bộ hóa tiến trình,KT5.6 Semaphore,C5.2 tr.37,D4 Đọc code,3.0,4.0,1.0,1.0,0.85,180,đạt,LLM-007,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-008,Hệ điều hành,LLM (gemini-3.5-flash-lite),,"Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, có tất cả bao nhiêu lỗi trang?","Số khung trang: 3, ban đầu đều trống
+Chuỗi truy xuất trang: 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5",,9,10,11,12,,,A,nhóm đã duyệt,"Dùng FIFO với 3 khung trang, lần lượt: 1 lỗi trang; 2 lỗi trang; 3 lỗi trang; 4 lỗi trang, thay 1; 1 lỗi trang, thay 2; 2 lỗi trang, thay 3; 5 lỗi trang, thay 4; 1 có sẵn; 2 có sẵn; 3 lỗi trang, thay 1; 4 lỗi trang, thay 2; 5 có sẵn. Tổng cộng 9 lỗi trang.",TV1 (2026-12-23),CD8 Bộ nhớ ảo,KT8.3 Giải thuật thay trang,C8 tr.22,D3 Tính toán,3.0,9.0,1.0,1.0,0.85,180,đạt,CK-2223-2-16,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-011,Hệ điều hành,LLM (gemini-3.5-flash-lite),,"Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật FIFO, khi truy xuất trang 5 lần đầu tiên thì trang nào bị thay?","Số khung trang: 3, ban đầu đều trống
+Chuỗi truy xuất trang: 1, 2, 3, 4, 2, 1, 5, 3, 2, 4, 6, 2",,1,2,3,4,,,C,nhóm đã duyệt,"Dùng FIFO với 3 khung trang, lần lượt: 1 lỗi trang; 2 lỗi trang; 3 lỗi trang; 4 lỗi trang, thay 1; 2 có sẵn; 1 lỗi trang, thay 2; 5 lỗi trang, thay 3; 3 lỗi trang, thay 4; 2 lỗi trang, thay 1; 4 lỗi trang, thay 5; 6 lỗi trang, thay 3; 2 có sẵn. Khi truy xuất trang 5 lần đầu, trang 3 bị thay.",TV1 (2026-12-23),CD8 Bộ nhớ ảo,KT8.3 Giải thuật thay trang,C8 tr.22,D3 Tính toán,3.0,7.0,1.0,1.0,0.85,180,đạt,CK-2223-2-15,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-012,Hệ điều hành,LLM (gemini-3.5-flash-lite),,"Một tiến trình được cấp 3 khung trang trong bộ nhớ vật lý. Dùng giải thuật LRU, sau khi xong cả chuỗi thì trong các khung còn những trang nào?","Số khung trang: 3, ban đầu đều trống
+Chuỗi truy xuất trang: 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5",,"3, 4, 5","1, 2, 3","2, 3, 4","1, 4, 5",,,A,nhóm đã duyệt,"Dùng LRU với 3 khung trang, lần lượt: 1 lỗi trang; 2 lỗi trang; 3 lỗi trang; 4 lỗi trang, thay 1; 1 lỗi trang, thay 2; 2 lỗi trang, thay 3; 5 lỗi trang, thay 4; 1 có sẵn; 2 có sẵn; 3 lỗi trang, thay 5; 4 lỗi trang, thay 1; 5 lỗi trang, thay 2. Các trang còn lại: 3, 4, 5.",TV1 (2026-12-23),CD8 Bộ nhớ ảo,KT8.3 Giải thuật thay trang,C8 tr.26,D3 Tính toán,3.0,9.0,1.0,1.0,0.85,180,đạt,LLM-012,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-018,Hệ điều hành,LLM (Claude Opus 5.6),,Một ứng dụng xử lý ảnh có ba tiến trình. P1 chụp ảnh (in A) rồi lưu bản gốc (in B). P2 chỉ lọc nhiễu (in C) sau khi có ảnh. P3 mở khung xem trước (in D) và chỉ hiển thị (in E) sau khi P2 lọc xong. Mỗi tiến trình chạy một lần. Chuỗi nào dưới đây KHÔNG thể được in ra?,"semaphore S = 0, Q = 0;
+
+P1:
+    printf(""A"");
+    signal(S);
+    printf(""B"");
+
+P2:
+    wait(S);
+    printf(""C"");
+    signal(Q);
+
+P3:
+    printf(""D"");
+    wait(Q);
+    printf(""E"");",,DABEC,DABCE,DACEB,ADCEB,,,A,nhóm đã duyệt,"Từ các lệnh wait, signal suy ra: A trước B, A trước C, A trước E, C trước E, D trước E. Chuỗi DABEC không thể có vì E đứng trước C, trong khi C luôn được in trước E. Ba chuỗi còn lại đều có một cách chạy phù hợp.",TV1 (2026-12-23),CD5 Đồng bộ hóa tiến trình,KT5.6 Semaphore,C5.2 tr.34,D4 Đọc code,3.0,5.0,2.0,1.0,0.875,180,đạt,LLM-018,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-019,Hệ điều hành,LLM (Claude Opus 5.6),,"Hai cánh tay robot thay phiên đặt linh kiện lên cùng một băng chuyền. P1 đặt loại A, P2 đặt loại B, mỗi bên làm hai lần. Người lập trình đã viết các lệnh wait, signal nhưng quên ghi giá trị khởi tạo. Phải khởi tạo các semaphore như thế nào để luôn in ra đúng chuỗi ABAB?","semaphore S, Q;
+
+P1:
+    wait(S);
+    printf(""A"");
+    signal(Q);
+    wait(S);
+    printf(""A"");
+    signal(Q);
+
+P2:
+    wait(Q);
+    printf(""B"");
+    signal(S);
+    wait(Q);
+    printf(""B"");
+    signal(S);",,"S = 0, Q = 1","S = 1, Q = 0","S = 1, Q = 1","S = 0, Q = 0",,,B,nhóm đã duyệt,"S = 0, Q = 1: có thể in BABA. S = 1, Q = 0: luôn in đúng. S = 1, Q = 1: có thể in ABAB, ABBA. S = 0, Q = 0: luôn bị deadlock.",TV1 (2026-12-23),CD5 Đồng bộ hóa tiến trình,KT5.6 Semaphore,C5.2 tr.34-35,D4 Đọc code,3.0,5.0,2.0,1.0,0.875,180,đạt,LLM-019,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-020,Hệ điều hành,LLM (Claude Opus 5.6),,"Một trang bán vé giữ số vé còn lại trong biến chia sẻ ve. P1 xử lý một đơn hủy và trả lại 3 vé, cùng lúc đó P2 bán ra 2 vé. Người viết quên bảo vệ biến ve bằng semaphore. Sau khi các tiến trình chạy xong, ve có thể nhận những giá trị nào?","int ve = 10;   // biến chia sẻ, reg là thanh ghi riêng của mỗi tiến trình
+
+P1:
+    reg = ve;
+    reg = reg + 3;
+    ve = reg;
+
+P2:
+    reg = ve;
+    reg = reg - 2;
+    ve = reg;",,"8, 13",Chỉ 11,"8, 10, 11, 13","8, 11, 13",,,D,nhóm đã duyệt,"Chạy lần lượt từng tiến trình thì được 11. Nếu các tiến trình cùng đọc giá trị cũ trước khi ghi thì có phép cập nhật bị mất. Xét hết các cách đan xen lệnh, giá trị cuối có thể là 8, 11, 13. Đây là race condition.",TV1 (2026-12-23),CD5 Đồng bộ hóa tiến trình,KT5.1 Race condition và vùng tranh chấp,"C5.1 tr.11, 15",D4 Đọc code,3.0,5.0,2.0,1.0,0.875,180,đạt,LLM-020,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-021,Hệ điều hành,LLM (Claude Opus 5.6),,"Ba tiến trình ghi sổ kho cùng cần hai tài nguyên: semaphore S bảo vệ sổ hàng, semaphore Q bảo vệ sổ quỹ. Khi chạy thử, thỉnh thoảng hệ thống đứng yên và không tiến trình nào chạy tiếp được. Đoạn mã dưới đây có thể gây deadlock. Thay đổi nào làm hệ thống không còn khả năng deadlock?","semaphore S = 1, Q = 1;
+
+P1:
+    wait(S);
+    wait(Q);
+    signal(Q);
+    signal(S);
+
+P2:
+    wait(Q);
+    wait(S);
+    signal(S);
+    signal(Q);
+
+P3:
+    wait(S);
+    wait(Q);
+    signal(Q);
+    signal(S);",,"Trong P2, đổi chỗ signal(S) và signal(Q)","Trong P3, đổi chỗ wait(S) và wait(Q)","Trong P1, đổi chỗ wait(S) và wait(Q)","Trong P2, đổi chỗ wait(Q) và wait(S)",,,D,nhóm đã duyệt,"Trong P2, đổi chỗ wait(Q) và wait(S) thì mọi tiến trình xin hai semaphore theo cùng một thứ tự nên không còn vòng chờ. Ba cách còn lại vẫn có hai tiến trình xin theo thứ tự ngược nhau, nên vẫn có thể mỗi bên giữ một semaphore và chờ bên kia.",TV1 (2026-12-23),CD5 Đồng bộ hóa tiến trình,KT5.6 Semaphore,C5.2 tr.40-41,D4 Đọc code,3.0,5.0,2.0,1.0,0.875,180,đạt,LLM-021,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-022,Hệ điều hành,LLM (Claude Opus 5.6),,"Nhóm phát triển một ứng dụng bản đồ ghi lại chuỗi truy xuất trang khi người dùng kéo bản đồ qua lại, rồi chạy thử cả ba giải thuật thay trang trên cùng chuỗi đó để chọn giải thuật cho bản chính thức. Số lỗi trang của ba giải thuật FIFO, LRU, OPT lần lượt là bao nhiêu?","Số khung trang: 3, ban đầu đều trống
+Chuỗi truy xuất trang: 5, 1, 2, 3, 1, 2, 6, 3, 4, 6, 2, 1",,"FIFO 8, LRU 10, OPT 7","FIFO 9, LRU 9, OPT 7","FIFO 9, LRU 8, OPT 7","FIFO 8, LRU 9, OPT 7",,,D,nhóm đã duyệt,"FIFO: 5 lỗi trang; 1 lỗi trang; 2 lỗi trang; 3 lỗi trang, thay 5; 1 có sẵn; 2 có sẵn; 6 lỗi trang, thay 1; 3 có sẵn; 4 lỗi trang, thay 2; 6 có sẵn; 2 lỗi trang, thay 3; 1 lỗi trang, thay 6, tổng 8. LRU: 5 lỗi trang; 1 lỗi trang; 2 lỗi trang; 3 lỗi trang, thay 5; 1 có sẵn; 2 có sẵn; 6 lỗi trang, thay 3; 3 lỗi trang, thay 1; 4 lỗi trang, thay 2; 6 có sẵn; 2 lỗi trang, thay 3; 1 lỗi trang, thay 4, tổng 9. OPT: 5 lỗi trang; 1 lỗi trang; 2 lỗi trang; 3 lỗi trang, thay 5; 1 có sẵn; 2 có sẵn; 6 lỗi trang, thay 1; 3 có sẵn; 4 lỗi trang, thay 3; 6 có sẵn; 2 có sẵn; 1 lỗi trang, thay 2, tổng 7.",TV1 (2026-12-23),CD8 Bộ nhớ ảo,KT8.3 Giải thuật thay trang,"C8 tr.22, 25-26",D3 Tính toán,3.0,5.0,3.0,1.0,0.9,180,đạt,LLM-022,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-023,Hệ điều hành,LLM (Claude Opus 5.6),,"Một quản trị viên thấy tiến trình in báo cáo bị nhiều lỗi trang nên quyết định cấp thêm một khung trang, với suy nghĩ rằng càng nhiều khung thì lỗi trang càng ít. Dùng giải thuật FIFO. Nếu tăng số khung trang từ 3 lên 4 thì số lỗi trang thay đổi như thế nào?","Số khung trang: 3, ban đầu đều trống
+Chuỗi truy xuất trang: 2, 4, 5, 3, 2, 4, 1, 2, 4, 6, 5, 1",,Giảm từ 9 xuống 7,Tăng từ 9 lên 10,"Không đổi, vẫn là 9",Giảm từ 9 xuống 8,,,B,nhóm đã duyệt,"Với 3 khung: 2 lỗi trang; 4 lỗi trang; 5 lỗi trang; 3 lỗi trang, thay 2; 2 lỗi trang, thay 4; 4 lỗi trang, thay 5; 1 lỗi trang, thay 3; 2 có sẵn; 4 có sẵn; 6 lỗi trang, thay 2; 5 lỗi trang, thay 4; 1 có sẵn, tổng 9. Với 4 khung: 2 lỗi trang; 4 lỗi trang; 5 lỗi trang; 3 lỗi trang; 2 có sẵn; 4 có sẵn; 1 lỗi trang, thay 2; 2 lỗi trang, thay 4; 4 lỗi trang, thay 5; 6 lỗi trang, thay 3; 5 lỗi trang, thay 1; 1 lỗi trang, thay 2, tổng 10. Thêm khung mà lỗi trang tăng, đây là nghịch lý Belady.",TV1 (2026-12-23),CD8 Bộ nhớ ảo,KT8.3 Giải thuật thay trang,"C8 tr.22, 24",D3 Tính toán,3.0,5.0,2.0,1.0,0.875,180,đạt,LLM-023,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-024,Hệ điều hành,LLM (Claude Opus 5.6),,"Một trạm cảm biến có rất ít bộ nhớ nên phải cấp phát tĩnh số khung trang ngay khi nạp tiến trình. Kỹ sư đã đo được chuỗi truy xuất trang và muốn cấp vừa đủ khung. Dùng giải thuật LRU, các khung ban đầu trống. Cần cấp ít nhất bao nhiêu khung trang để số lỗi trang không quá 7?","Chuỗi truy xuất trang: 2, 6, 5, 4, 2, 1, 3, 1, 2, 1, 5, 3",,3,4,5,6,,,B,nhóm đã duyệt,Số lỗi trang theo số khung: 1 khung 12 lỗi; 2 khung 10 lỗi; 3 khung 9 lỗi; 4 khung 7 lỗi; 5 khung 6 lỗi. Ít nhất 4 khung thì không quá 7 lỗi trang.,TV1 (2026-12-23),CD8 Bộ nhớ ảo,KT8.4 Cấp phát khung trang,"C8 tr.26, 29",D3 Tính toán,3.0,5.0,2.0,1.0,0.875,180,đạt,LLM-024,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-025,Hệ điều hành,LLM (Claude Opus 5.6),,"Một máy chủ đang chạy đồng thời ba tiến trình: P1 nén tập tin, P2 phục vụ trang web, P3 sao lưu dữ liệu. Máy bắt đầu chậm đi rõ rệt, quản trị viên dùng giải pháp tập làm việc để kiểm tra. Xét tại thời điểm cuối chuỗi, tổng kích thước tập làm việc D bằng bao nhiêu và có xảy ra thrashing không?","Số khung trang của hệ thống: m = 8
+Khoảng thời gian tham chiếu: Δ = 5
+Chuỗi truy xuất của P1: 1, 2, 3, 4, 2, 2, 3, 2, 3
+Chuỗi truy xuất của P2: 7, 8, 5, 6, 7, 8, 6, 5, 7
+Chuỗi truy xuất của P3: 1, 1, 4, 9, 3, 4, 9, 4, 3",,"D = 10, có thrashing","D = 9, không thrashing","D = 9, có thrashing","D = 12, có thrashing",,,C,nhóm đã duyệt,"Mỗi tập làm việc gồm các trang khác nhau trong 5 lần truy xuất gần nhất: P1 = {2, 3}, WSS = 2; P2 = {5, 6, 7, 8}, WSS = 4; P3 = {3, 4, 9}, WSS = 3. D = 9 > m = 8 nên xảy ra thrashing.",TV1 (2026-12-23),CD8 Bộ nhớ ảo,KT8.5 Thrashing và tập làm việc,C8 tr.35-37,D3 Tính toán,3.0,5.0,2.0,1.0,0.875,180,đạt,LLM-025,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-027,Hệ điều hành,LLM (Claude Opus 5.6),,"Một chương trình đang cộng dồn các số trong mảng thì gọi lời gọi hệ thống để ghi kết quả ra tập tin. Hệ điều hành ghi xong, chương trình tiếp tục cộng. Bit chế độ lần lượt mang những giá trị nào trong ba giai đoạn: đang cộng, hệ điều hành đang ghi, cộng tiếp?",,,"0, 1, 0","1, 0, 1","1, 1, 0","0, 0, 1",,,B,nhóm đã duyệt,"Theo slide, bit chế độ bằng 1 khi thực thi mã người dùng và bằng 0 khi thực thi mã trong hạt nhân. Cộng mảng là mã người dùng (1), ghi tập tin do mã hạt nhân thực hiện (0), rồi quay lại mã người dùng (1).",TV1 (2026-12-24),CD1 Tổng quan hệ điều hành,KT1.8 Chế độ hoạt động và timer,C1 tr.52-53,"D1 Khái niệm, nhận biết",2.0,0.0,2.0,0.0,0.225,45,đạt,LLM-027,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-028,Hệ điều hành,LLM (Claude Opus 5.6),,"Một bệnh viện cần hệ thống tra cứu hồ sơ thỏa hai yêu cầu: dịch vụ vẫn chạy khi một máy hỏng, và trong lúc bình thường mọi máy đều phải phục vụ tra cứu, không máy nào chỉ đứng chờ. Kiến trúc nào thỏa cả hai yêu cầu?",,,Hệ thống gom cụm bất đối xứng,Một máy có nhiều bộ xử lý theo mô hình đa xử lý đối xứng,Hệ thống gom cụm đối xứng,Một máy có một bộ xử lý đa dụng kèm các bộ xử lý chuyên biệt,,,C,nhóm đã duyệt,"Gom cụm giữ được dịch vụ khi một phần cứng của cụm hỏng. Trong gom cụm đối xứng, nhiều nút cùng chạy ứng dụng và giám sát lẫn nhau. Gom cụm bất đối xứng có một máy ở chế độ hot-standby nên vi phạm yêu cầu thứ hai. Hai phương án còn lại chỉ có một máy, máy hỏng là dịch vụ dừng.",TV1 (2026-12-24),CD1 Tổng quan hệ điều hành,"KT1.6 Kiến trúc đơn/đa bộ xử lý, gom cụm",C1 tr.41,"D1 Khái niệm, nhận biết",2.0,0.0,2.0,0.0,0.225,45,đạt,LLM-028,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-030,Hệ điều hành,LLM (Claude Opus 5.6),,"Một lời gọi hệ thống mới cần nhận một khối 40 tham số, trong khi tiến trình chỉ còn một thanh ghi trống và không dùng stack. Cách truyền tham số nào phù hợp với các phương pháp đã học?",,,Lần lượt ghi đè từng tham số vào thanh ghi đó rồi gọi hệ thống một lần,Đặt 40 tham số vào một vùng nhớ rồi gửi địa chỉ vùng nhớ qua thanh ghi,Để hệ điều hành tự đọc các biến cục bộ của tiến trình theo tên biến,"Chỉ gửi tham số đầu tiên, các tham số còn lại lấy giá trị mặc định",,,B,nhóm đã duyệt,"Slide nêu ba phương pháp: qua thanh ghi, qua một vùng nhớ mà địa chỉ được gửi qua thanh ghi, và qua stack. Một thanh ghi không chứa đủ 40 tham số, stack không được dùng, nên phải đặt chúng vào một vùng nhớ và gửi địa chỉ qua thanh ghi còn trống.",TV1 (2026-12-24),CD2 Cấu trúc hệ điều hành,KT2.3 Lời gọi hệ thống,C2 tr.37,"D1 Khái niệm, nhận biết",2.0,0.0,1.0,0.0,0.2,45,đạt,LLM-030,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-031,Hệ điều hành,LLM (Claude Opus 5.6),,"Một nhóm chuyển hệ thống tập tin và trình điều khiển đĩa từ kernel space sang user space, nhân chỉ còn quản lý tiến trình, bộ nhớ và cơ chế giao tiếp. Sau thay đổi này, hệ thống tập tin yêu cầu trình điều khiển đĩa đọc một khối dữ liệu bằng cách nào?",,,Gọi thẳng hàm của trình điều khiển vì cả hai cùng nằm trong nhân,Gọi hàm của lớp ngay bên dưới theo thứ tự các lớp,"Dùng giao diện của module nạp được, vì mỗi module là một phần của nhân",Gửi thông điệp cho trình điều khiển qua cơ chế truyền thông điệp,,,D,nhóm đã duyệt,"Đây là cấu trúc vi nhân: chức năng được chuyển từ kernel space sang user space, nhân chỉ giữ chức năng tối thiểu, các user module giao tiếp với nhau qua cơ chế truyền thông điệp. A là cách của cấu trúc monolithic, B của cấu trúc phân lớp, C của cấu trúc modules.",TV1 (2026-12-24),CD2 Cấu trúc hệ điều hành,KT2.4 Các dạng cấu trúc hệ điều hành,C2 tr.48-49,"D1 Khái niệm, nhận biết",2.0,0.0,2.0,0.0,0.225,45,đạt,LLM-031,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-032,Hệ điều hành,LLM (gemini-3.6-flash),,"Trong hệ thống giám sát trạm thu phí tự động, mỗi làn xe được điều khiển bởi một tiến trình quét mã để ghi nhận thứ tự xe qua trạm. Việc đồng bộ hóa dữ liệu giữa các làn được thực hiện qua các semaphore nhằm đảm bảo dữ liệu ghi nhận đúng tiến trình. Chuỗi nào dưới đây có thể được in ra?","semaphore S1 = 0, S2 = 0;
+
+P1:
+    printf(""A"");
+    signal(S1);
+    wait(S2);
+    printf(""B"");
+
+P2:
+    printf(""C"");
+    signal(S2);
+    wait(S1);
+    printf(""D"");
+
+P3:
+    printf(""E"");
+    printf(""F"");",,ACFEBD,FECABD,CAEBDF,EFCDAB,,,C,nhóm đã duyệt,"Từ các lệnh wait, signal suy ra: A trước B, A trước D, C trước B, C trước D, E trước F. Chuỗi CAEBDF thỏa mọi ràng buộc. ACFEBD sai vì F đứng trước E, trong khi E luôn được in trước F. FECABD sai vì F đứng trước E, trong khi E luôn được in trước F. EFCDAB sai vì D đứng trước A, trong khi A luôn được in trước D.",TV1 (2026-12-24),CD5 Đồng bộ hóa tiến trình,KT5.6 Semaphore,C5.3 tr.14,D4 Đọc code,3.0,5.0,2.0,1.0,0.875,180,đạt,LLM-018,"Câu do LLM sinh, đã qua ba bước kiểm tra",
+LLM-033,Hệ điều hành,LLM (gemini-3.6-flash),,"Hệ thống điểm danh thông minh tại sự kiện sử dụng semaphore để quản lý truy cập đồng thời vào cơ sở dữ liệu. Các tiến trình điểm danh đại diện cho các thiết bị quét thẻ gửi yêu cầu xác thực. Sau dãy thao tác dưới đây, S bằng bao nhiêu?","S = 1
+1. P1: wait(S)
+2. P2: wait(S)
+3. P3: wait(S)
+4. P4: signal(S)
+5. P5: wait(S)
+6. P6: signal(S)
+7. P7: wait(S)",,S = -3,S = -1,S = -2,S = 0,,,C,nhóm đã duyệt,Khởi tạo S = 1. Lần lượt: P1 wait: S = 0; P2 wait: S = -1 (P2 bị blocked); P3 wait: S = -2 (P3 bị blocked); P4 signal: S = -1 (đánh thức P2); P5 wait: S = -2 (P5 bị blocked); P6 signal: S = -1 (đánh thức P3); P7 wait: S = -2 (P7 bị blocked). Kết quả: S = -2.,TV1 (2026-12-24),CD5 Đồng bộ hóa tiến trình,KT5.6 Semaphore,C5.2 tr.31,D4 Đọc code,3.0,5.0,1.0,1.0,0.85,180,đạt,LLM-007,"Câu do LLM sinh, đã qua ba bước kiểm tra",

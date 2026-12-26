@@ -1,0 +1,602 @@
+[
+ {
+  "ma": "GK1",
+  "ten": "Hệ điều hành (Operating System - OS)",
+  "dinh_nghia": "Là phần mềm hệ thống hoạt động như chương trình trung gian giữa người sử dụng và phần cứng máy tính; có chức năng điều khiển, phối hợp việc sử dụng phần cứng và cung cấp môi trường/dịch vụ cơ bản cho các chương trình ứng dụng thực thi. HĐH không phải là phần cứng tài nguyên vật lý.",
+  "kt": "KT1.1"
+ },
+ {
+  "ma": "GK2",
+  "ten": "Cấu trúc hệ thống máy tính (Computer System Structure)",
+  "dinh_nghia": "Một hệ thống máy tính hoàn chỉnh được cấu thành từ 4 thành phần chính phân lớp từ dưới lên: Phần cứng (Hardware: CPU, bộ nhớ, thiết bị I/O), Hệ điều hành (Operating System), Các chương trình ứng dụng (Application Programs), và Người dùng (Users).",
+  "kt": "KT1.2"
+ },
+ {
+  "ma": "GK3",
+  "ten": "Vai trò của hệ điều hành dưới góc độ hệ thống",
+  "dinh_nghia": "Dưới góc độ hệ thống, HĐH đóng hai vai trò cốt lõi: (1) Bộ cấp phát tài nguyên (Resource Allocator): quản lý và phân bổ tài nguyên (CPU, bộ nhớ, không gian lưu trữ, thiết bị I/O) một cách hiệu quả và công bằng; (2) Chương trình điều khiển (Control Program): giám sát việc thực thi các chương trình người dùng để ngăn ngừa lỗi và sử dụng máy tính sai mục đích.",
+  "kt": "KT1.1"
+ },
+ {
+  "ma": "GK4",
+  "ten": "Vai trò của HĐH dưới góc độ người dùng (User View)",
+  "dinh_nghia": "Giúp người sử dụng khai thác tài nguyên phần cứng và vận hành máy tính một cách thuận tiện, dễ dàng, tối ưu hóa hiệu năng và trải nghiệm tương tác mà không cần quan tâm đến chi tiết phần cứng cấp thấp.",
+  "kt": "KT1.1"
+ },
+ {
+  "ma": "GK5",
+  "ten": "Hệ thống đơn chương (Uniprogramming System)",
+  "dinh_nghia": "Kiến trúc xử lý chỉ cho phép nạp duy nhất một công việc (tiến trình) vào bộ nhớ chính tại một thời điểm; các tác vụ được thi hành tuần tự từ đầu đến cuối, khiến CPU thường xuyên ở trạng thái nhàn rỗi khi tiến trình thực hiện thao tác I/O.",
+  "kt": "KT1.7"
+ },
+ {
+  "ma": "GK6",
+  "ten": "Hệ thống đa chương (Multiprogramming System)",
+  "dinh_nghia": "Tổ chức nhiều công việc (tiến trình) được nạp đồng thời vào bộ nhớ chính. Khi tiến trình đang chạy phải chờ thao tác I/O hoặc sự kiện, HĐH lập tức chuyển CPU sang thực thi một tiến trình khác, giúp tận dụng thời gian rảnh và tăng hiệu suất sử dụng CPU (CPU utilization).",
+  "kt": "KT1.7"
+ },
+ {
+  "ma": "GK7",
+  "ten": "Hệ thống song song / Đa bộ xử lý (Parallel / Multiprocessor Systems)",
+  "dinh_nghia": "Hệ thống ghép chặt (tightly-coupled) gồm hai hoặc nhiều bộ xử lý (processors) giao tiếp chặt chẽ, cùng chia sẻ chung bộ nhớ vật lý, bus hệ thống và đồng hồ (clock). Mang lại 3 ưu điểm: tăng thông lượng (increased throughput), tiết kiệm chi phí (economy of scale) và tăng độ tin cậy (increased reliability). Phân làm 2 loại: đa xử lý đối xứng (SMP) và bất đối xứng (AMP).",
+  "kt": "KT1.6"
+ },
+ {
+  "ma": "GK8",
+  "ten": "Đa xử lý đối xứng (Symmetric Multiprocessing - SMP)",
+  "dinh_nghia": "Mô hình đa bộ xử lý trong đó tất cả các bộ xử lý đều ngang hàng nhau, mỗi bộ xử lý tự thực hiện định thời (scheduling) cho chính nó (từ hàng đợi ready chung hoặc hàng đợi riêng) và cùng truy xuất dữ liệu hệ thống.",
+  "kt": "KT1.6"
+ },
+ {
+  "ma": "GK9",
+  "ten": "Đa xử lý bất đối xứng (Asymmetric Multiprocessing - AMP) & Bottleneck",
+  "dinh_nghia": "Mô hình đa bộ xử lý theo quan hệ chủ - tớ (master - slave): chỉ một bộ xử lý chính (master server) thực hiện toàn bộ các thao tác lập lịch (scheduling), xử lý I/O và quản trị hệ thống, trong khi các bộ xử lý khác chỉ thực thi mã người dùng. Nhược điểm: master server dễ bị nghẽn cổ chai (bottleneck), làm giảm hiệu năng toàn hệ thống.",
+  "kt": "KT1.6"
+ },
+ {
+  "ma": "GK12",
+  "ten": "Hệ thống cụm (Clustered Systems)",
+  "dinh_nghia": "Một dạng hệ thống đa bộ xử lý nhưng kết nối nhiều hệ thống máy tính độc lập (nodes) làm việc cùng nhau như một thực thể thống nhất; thường chia sẻ không gian lưu trữ qua mạng lưu trữ khu vực (Storage-Area Network - SAN) và cung cấp dịch vụ có độ sẵn sàng cao (high availability) ngay cả khi một phần cứng/node bị hỏng.",
+  "kt": "KT1.6"
+ },
+ {
+  "ma": "GK13",
+  "ten": "Hoạt động định hướng ngắt (Interrupt-driven Operation)",
+  "dinh_nghia": "Hệ điều hành hiện đại hoạt động định hướng theo ngắt (interrupt-driven): phần cứng báo hiệu cho CPU qua tín hiệu ngắt (hardware interrupt), còn phần mềm kích hoạt qua bẫy/ngoại lệ (trap/exception) như chia cho 0, truy cập bộ nhớ bất hợp lệ hoặc lời gọi hệ thống.",
+  "kt": "KT1.4"
+ },
+ {
+  "ma": "GK14",
+  "ten": "Chế độ hoạt động kép (Dual-Mode Operation: User Mode & Kernel Mode)",
+  "dinh_nghia": "Cơ chế bảo vệ phần cứng phân chia thực thi thành 2 chế độ thông qua bit chế độ (mode bit): Chế độ người dùng (User mode, mode bit = 1) thực thi mã ứng dụng thông thường và Chế độ hạt nhân (Kernel mode / Supervisor mode, mode bit = 0) cho phép thực thi các lệnh đặc quyền (privileged instructions). Giúp HĐH bảo vệ chính nó và các thành phần hệ thống khỏi lỗi từ chương trình người dùng.",
+  "kt": "KT1.8"
+ },
+ {
+  "ma": "GK15",
+  "ten": "Lời gọi hệ thống (System Call)",
+  "dinh_nghia": "Là giao diện (interface) / lệnh do hệ điều hành cung cấp dùng để giao tiếp giữa tiến trình (process) đang thực thi ở user mode với nhân hệ điều hành (kernel/OS) nhằm yêu cầu các dịch vụ của hệ điều hành (ví dụ: fork(), exec(), open(), read(), printf()).",
+  "kt": "KT2.3"
+ },
+ {
+  "ma": "GK16",
+  "ten": "Phương pháp truyền tham số cho Lời gọi hệ thống",
+  "dinh_nghia": "Có đúng 3 phương pháp truyền tham số từ tiến trình sang HĐH khi gọi system call: (1) Truyền trực tiếp qua các thanh ghi (Registers); (2) Lưu tham số vào một vùng nhớ / khối / bảng (Block/Table) trong bộ nhớ chính và truyền địa chỉ của vùng nhớ đó qua thanh ghi; (3) Đẩy tham số vào ngăn xếp (Stack) của chương trình và để HĐH lấy ra (pop). Không truyền qua Heap, Cache hay tiến trình khác.",
+  "kt": "KT2.3"
+ },
+ {
+  "ma": "GK17",
+  "ten": "Giao diện lập trình ứng dụng (Application Programming Interface - API)",
+  "dinh_nghia": "Phương tiện trung gian cấp cao mà qua đó lập trình viên và chương trình ứng dụng chủ yếu truy cập vào các lời gọi hệ thống (ví dụ: Win32 API trên Windows, POSIX API trên UNIX/Linux, Java API) thay vì gọi trực tiếp system call cấp thấp.",
+  "kt": "KT2.3"
+ },
+ {
+  "ma": "GK18",
+  "ten": "Hệ thống thông dịch lệnh (Command Line Interpreter / Shell / CLI)",
+  "dinh_nghia": "Là chương trình hệ thống đặc biệt đóng vai trò là giao diện chủ yếu giữa người dùng và hệ điều hành, tiếp nhận và thực thi các câu lệnh trực tiếp từ người dùng (như Bash, Terminal, Command Prompt).",
+  "kt": "KT2.2"
+ },
+ {
+  "ma": "GK19",
+  "ten": "Thành phần Quản lý tiến trình (Process Management)",
+  "dinh_nghia": "Thành phần chính của HĐH chịu trách nhiệm tạo và hủy tiến trình (người dùng và hệ thống), tạm dừng và tái kích hoạt tiến trình, cung cấp cơ chế đồng bộ hóa tiến trình, giao tiếp liên tiến trình (IPC) và xử lý bế tắc (deadlock).",
+  "kt": "KT2.1"
+ },
+ {
+  "ma": "GK20",
+  "ten": "Thành phần Quản lý bộ nhớ chính (Main Memory Management)",
+  "dinh_nghia": "Thành phần chính của HĐH chịu trách nhiệm: theo dõi và quản lý các vùng nhớ trống cũng như các vùng nhớ đang được cấp phát (và tiến trình nào đang sử dụng); quyết định nạp/đưa tiến trình (hoặc dữ liệu) nào vào/ra bộ nhớ khi có vùng nhớ trống; thực hiện cấp phát và thu hồi các vùng nhớ khi cần thiết.",
+  "kt": "KT2.1"
+ },
+ {
+  "ma": "GK21",
+  "ten": "Thành phần Quản lý lưu trữ thứ cấp (Secondary Storage Management)",
+  "dinh_nghia": "Thành phần của HĐH quản lý bộ nhớ lưu trữ bền vững (đĩa cứng, SSD) để sao lưu bộ nhớ chính; thực hiện các nhiệm vụ: quản lý không gian trống (free-space management), cấp phát không gian lưu trữ (storage allocation) và định thời đĩa (disk scheduling).",
+  "kt": "KT2.1"
+ },
+ {
+  "ma": "GK22",
+  "ten": "Thành phần Quản lý hệ thống I/O & Cơ chế Buffering, Caching, Spooling",
+  "dinh_nghia": "Hệ thống con I/O che giấu đặc thù của các thiết bị phần cứng cụ thể khỏi người dùng; có nhiệm vụ cung cấp giao diện chung đến các trình điều khiển thiết bị (device drivers), quản lý bộ nhớ (buffering, caching, spooling) và cung cấp trình điều khiển cho các thiết bị phần cứng cụ thể.",
+  "kt": "KT2.1"
+ },
+ {
+  "ma": "GK23",
+  "ten": "Thành phần Quản lý hệ thống tập tin (File System Management)",
+  "dinh_nghia": "Thành phần của HĐH ánh xạ tập tin lên thiết bị lưu trữ vật lý; chịu trách nhiệm tạo/xóa tập tin và thư mục, hỗ trợ các thao tác nguyên thủy trên tập tin/thư mục và sao lưu tập tin trên phương tiện lưu trữ ổn định.",
+  "kt": "KT2.1"
+ },
+ {
+  "ma": "GK24",
+  "ten": "Hệ thống bảo vệ (Protection System)",
+  "dinh_nghia": "Cơ chế của hệ điều hành dùng để kiểm soát việc truy cập của các tiến trình hoặc người dùng đối với các tài nguyên do hệ điều hành quản lý (như kiểm soát đăng nhập/xuất, phân biệt truy cập hợp pháp và bất hợp pháp, thực thi chính sách truy cập).",
+  "kt": "KT2.1"
+ },
+ {
+  "ma": "GK25",
+  "ten": "Dịch vụ lưu vết / Kế toán (Accounting Service)",
+  "dinh_nghia": "Dịch vụ của hệ điều hành dùng để theo dõi và lưu vết lượng tài nguyên máy tính (thời gian CPU, dung lượng lưu trữ, băng thông...) mà từng người dùng hoặc tiến trình sử dụng nhằm mục đích tính phí (billing) hoặc thu thập số liệu thống kê (usage statistics).",
+  "kt": "KT2.2"
+ },
+ {
+  "ma": "GK26",
+  "ten": "Vùng nhớ khả biến (Volatile Storage)",
+  "dinh_nghia": "Loại thiết bị lưu trữ (như thanh ghi, bộ nhớ đệm cache, bộ nhớ chính RAM) sẽ bị mất toàn bộ dữ liệu đang lưu trữ khi nguồn điện bị ngắt (không có khả năng lưu trữ bền vững khi không có điện).",
+  "kt": "KT1.5"
+ },
+ {
+  "ma": "GK27",
+  "ten": "Cấu trúc nguyên khối (Monolithic Structure)",
+  "dinh_nghia": "Kiểu cấu trúc HĐH trong đó toàn bộ các dịch vụ và chức năng cốt lõi của hệ điều hành đều chạy trong một không gian địa chỉ duy nhất ở chế độ hạt nhân (kernel mode), không phân chia thành các lớp hay module tách biệt chặt chẽ (ví dụ: nhân MS-DOS, UNIX truyền thống).",
+  "kt": "KT2.4"
+ },
+ {
+  "ma": "GK28",
+  "ten": "Cấu trúc phân lớp / phân tầng (Layered Approach)",
+  "dinh_nghia": "Kiểu cấu trúc chia HĐH thành nhiều lớp (từ lớp 0 phần cứng đến lớp N giao diện người dùng). Mỗi lớp chỉ phụ thuộc và gọi các hàm/dịch vụ của lớp bên dưới, đồng thời cung cấp dịch vụ cho lớp bên trên, giúp dễ gỡ lỗi và kiểm chứng.",
+  "kt": "KT2.4"
+ },
+ {
+  "ma": "GK29",
+  "ten": "Cấu trúc vi nhân (Microkernel Structure)",
+  "dinh_nghia": "Kiểu cấu trúc loại bỏ các thành phần không thiết yếu khỏi nhân (kernel) và chuyển chúng sang không gian người dùng (user space) dưới dạng các chương trình hệ thống/user module. Kernel chỉ giữ lại các chức năng tối thiểu (quản lý tiến trình, quản lý bộ nhớ cơ bản, giao tiếp); các user module và dịch vụ giao tiếp với nhau thông qua cơ chế truyền thông điệp (message passing).",
+  "kt": "KT2.4"
+ },
+ {
+  "ma": "GK30",
+  "ten": "Cấu trúc Modules (Loadable Kernel Modules - LKM)",
+  "dinh_nghia": "Kiểu cấu trúc nhân hiện đại sử dụng cách tiếp cận hướng đối tượng (object-oriented approach): mỗi thành phần cốt lõi (core component) là tách biệt nhau, giao tiếp thông qua các giao diện đã biết (known interfaces) và có thể được nạp động vào nhân khi cần thiết (ví dụ: Linux, Solaris).",
+  "kt": "KT2.4"
+ },
+ {
+  "ma": "GK31",
+  "ten": "Cấu trúc lai (Hybrid Structure)",
+  "dinh_nghia": "Kiểu cấu trúc kết hợp nhiều cách tiếp cận kiến trúc khác nhau (ví dụ kết hợp hiệu năng của Monolithic với tính mô-đun và bảo mật của Microkernel/Modules) để cân bằng nhu cầu về hiệu suất, bảo mật và tính tiện dụng (ví dụ: Windows, macOS).",
+  "kt": "KT2.4"
+ },
+ {
+  "ma": "GK32",
+  "ten": "Tiến trình (Process) vs Chương trình (Program)",
+  "dinh_nghia": "Chương trình (Program) là một thực thể bị động (passive entity) lưu trữ trên đĩa dưới dạng tập tin thực thi. Chương trình trở thành tiến trình (Process) khi tập tin thực thi được nạp vào bộ nhớ chính. Tiến trình là một thực thể chủ động (active entity), đại diện cho một chương trình đang thực thi, sở hữu không gian địa chỉ riêng, con trỏ lệnh (program counter), tập thanh ghi và ngăn xếp (stack).",
+  "kt": "KT3.1"
+ },
+ {
+  "ma": "GK33",
+  "ten": "Bố cục bộ nhớ của tiến trình (Process Memory Layout)",
+  "dinh_nghia": "Không gian địa chỉ bộ nhớ của một tiến trình gồm 4 phân vùng: (1) Text section: chứa mã lệnh thực thi của chương trình; (2) Data section: chứa các biến toàn cục (global variables) và biến tĩnh (static variables); (3) Heap section: vùng nhớ cấp phát động trong thời gian chạy (qua malloc(), new); (4) Stack section: lưu dữ liệu tạm thời như biến cục bộ (local variables), tham số hàm và địa chỉ trả về.",
+  "kt": "KT3.2"
+ },
+ {
+  "ma": "GK34",
+  "ten": "Tài nguyên của tiến trình (Process Resources)",
+  "dinh_nghia": "Để hoàn thành công việc, một tiến trình cần các tài nguyên hệ thống thiết yếu như thời gian CPU, bộ nhớ chính, các thanh ghi, tập tin và các thiết bị I/O. Các thiết bị ngoại vi cụ thể (như màn hình) không phải là tài nguyên bắt buộc đối với mọi tiến trình.",
+  "kt": "KT2.1"
+ },
+ {
+  "ma": "GK35",
+  "ten": "Khối điều khiển tiến trình (Process Control Block - PCB)",
+  "dinh_nghia": "Cấu trúc dữ liệu trong nhân HĐH đại diện cho một tiến trình, lưu trữ toàn bộ thông tin liên quan đến tiến trình đó: Trạng thái tiến trình (Process state), Số định danh (PID), Bộ đếm chương trình (Program counter), Các thanh ghi CPU, Thông tin định thời CPU, Thông tin quản lý bộ nhớ, Thông tin thống kê (Accounting) và Thông tin trạng thái I/O.",
+  "kt": "KT3.4"
+ },
+ {
+  "ma": "GK36",
+  "ten": "Các trạng thái của tiến trình (Process States)",
+  "dinh_nghia": "Trong vòng đời thực thi, tiến trình tồn tại ở một trong 5 trạng thái: (1) New: tiến trình vừa được tạo; (2) Ready: tiến trình đã có đủ tài nguyên cần thiết, chỉ còn chờ được cấp phát CPU; (3) Running: các lệnh của tiến trình đang được CPU thực thi (trên mỗi nhân xử lý chỉ có tối đa 1 tiến trình ở trạng thái Running tại một thời điểm); (4) Waiting: tiến trình đang chờ một sự kiện xảy ra hoặc chờ hoàn tất thao tác I/O; (5) Terminated: tiến trình đã kết thúc thực thi.",
+  "kt": "KT3.3"
+ },
+ {
+  "ma": "GK37",
+  "ten": "Chuyển trạng thái tiến trình (Process State Transitions)",
+  "dinh_nghia": "Các quy tắc chuyển trạng thái: New -> Ready (được bộ định thời dài chấp nhận nạp); Ready -> Running (được bộ định thời ngắn chọn cấp CPU); Running -> Waiting (khi tiến trình yêu cầu thao tác I/O như printf, scanf hoặc chờ sự kiện); Waiting -> Ready (sau khi thao tác I/O hoặc sự kiện hoàn tất); Running -> Ready (khi xảy ra ngắt hết quantum time hoặc bị trưng dụng bởi tiến trình ưu tiên cao hơn); Running -> Terminated (khi tiến trình thực thi xong hoặc bị hủy bỏ).",
+  "kt": "KT3.3"
+ },
+ {
+  "ma": "GK38",
+  "ten": "Các hàng đợi định thời (Scheduling Queues)",
+  "dinh_nghia": "Trong hệ điều hành, các hàng đợi định thời được tổ chức dưới dạng danh sách liên kết các PCB, bao gồm nhiều loại hàng đợi: Job queue (tất cả tiến trình trong hệ thống), Ready queue (các tiến trình ở trạng thái Ready đang chờ CPU) và nhiều Device queues / Waiting queues (mỗi thiết bị I/O có hàng đợi chờ riêng).",
+  "kt": "KT4.1"
+ },
+ {
+  "ma": "GK39",
+  "ten": "Bộ định thời dài (Long-term Scheduler / Job Scheduler)",
+  "dinh_nghia": "Bộ định thời có chức năng lựa chọn các chương trình/công việc từ vùng lưu trữ thứ cấp (trạng thái New) để chấp nhận nạp vào bộ nhớ chính và đưa vào hàng đợi sẵn sàng (Ready queue) để thực thi; qua đó kiểm soát mức độ đa chương (degree of multiprogramming) của hệ thống.",
+  "kt": "KT4.1"
+ },
+ {
+  "ma": "GK40",
+  "ten": "Bộ định thời ngắn (Short-term Scheduler / CPU Scheduler)",
+  "dinh_nghia": "Bộ định thời xác định tiến trình nào trong hàng đợi sẵn sàng (ready queue) sẽ được cấp phát CPU để thực thi kế tiếp (chuyển trạng thái Ready -> Running). Bộ định thời ngắn hoạt động với tần suất rất cao (tính bằng mili-giây).",
+  "kt": "KT4.1"
+ },
+ {
+  "ma": "GK41",
+  "ten": "Bộ định thời trung gian (Medium-term Scheduler) & Swapping",
+  "dinh_nghia": "Bộ định thời thực hiện cơ chế trao đổi (Swapping): tạm thời đưa tiến trình từ bộ nhớ chính ra bộ nhớ phụ/đĩa (swap out) để giải phóng bộ nhớ và giảm mức độ đa chương, sau đó đưa tiến trình từ đĩa nạp lại vào bộ nhớ chính (swap in) để tiếp tục thực thi.",
+  "kt": "KT4.1"
+ },
+ {
+  "ma": "GK42",
+  "ten": "Chuyển ngữ cảnh (Context Switch)",
+  "dinh_nghia": "Quá trình CPU chuyển quyền điều khiển từ một tiến trình sang một tiến trình khác, đòi hỏi hệ thống phải lưu lại toàn bộ trạng thái hiện tại của tiến trình cũ (vào PCB của nó) và nạp trạng thái đã lưu của tiến trình mới (từ PCB của tiến trình mới). Thời gian chuyển ngữ cảnh là phí tổn thuần túy (pure overhead) vì hệ thống không làm việc hữu ích trong lúc này.",
+  "kt": "KT3.4"
+ },
+ {
+  "ma": "GK43",
+  "ten": "Độ trễ điều phối (Dispatch Latency)",
+  "dinh_nghia": "Khoảng thời gian mà bộ điều phối (dispatcher) / bộ định thời cần để dừng một tiến trình đang thực thi và khởi động một tiến trình khác chạy trên CPU (bao gồm chuyển ngữ cảnh, chuyển về chế độ người dùng và nhảy tới vị trí thực thi thích hợp).",
+  "kt": "KT4.1"
+ },
+ {
+  "ma": "GK44",
+  "ten": "Quá trình tạo tiến trình con (Process Creation)",
+  "dinh_nghia": "Một tiến trình cha (parent process) có thể tạo ra nhiều tiến trình con (child processes) thông qua lời gọi hệ thống (như fork(), CreateProcess()), hình thành cây tiến trình. Về tài nguyên: tiến trình con có thể nhận tài nguyên trực tiếp từ HĐH hoặc chỉ được sử dụng một phần/toàn bộ tài nguyên của tiến trình cha. Về thực thi: cha và con có thể chạy đồng thời (concurrently) hoặc cha đợi (wait) cho đến khi con kết thúc. Về không gian địa chỉ: không gian địa chỉ của con có thể được nhân bản từ cha hoặc được nạp một chương trình mới.",
+  "kt": "KT3.5"
+ },
+ {
+  "ma": "GK45",
+  "ten": "Lời gọi hệ thống fork() và Cơ chế nhân bản không gian địa chỉ",
+  "dinh_nghia": "Trên UNIX/Linux, fork() là lời gọi hệ thống tạo tiến trình con bằng cách sao chép (nhân bản) toàn bộ không gian địa chỉ của tiến trình cha tại thời điểm gọi. Giá trị trả về của fork() là 0 đối với tiến trình con (lưu ý: PID thật của tiến trình con là số dương khác 0) và là PID của tiến trình con (> 0) đối với tiến trình cha. Sau fork(), cha và con thực thi độc lập: thay đổi giá trị biến ở cha không làm thay đổi biến ở con, nhưng địa chỉ ảo (&var) của các biến kế thừa là giống nhau ở cả hai tiến trình.",
+  "kt": "KT3.5"
+ },
+ {
+  "ma": "GK46",
+  "ten": "Kết thúc tiến trình (Process Termination)",
+  "dinh_nghia": "Một tiến trình có thể tự kết thúc khi thực thi xong câu lệnh cuối cùng và gọi lời gọi hệ thống exit(), hoặc bị kết thúc bởi một tiến trình khác (thường là tiến trình cha gọi abort() / kill()). Khi tiến trình kết thúc, HĐH thu hồi toàn bộ tài nguyên (bộ nhớ, tập tin mở, bộ đệm I/O) đã cấp phát cho nó.",
+  "kt": "KT3.5"
+ },
+ {
+  "ma": "GK47",
+  "ten": "Giao tiếp liên tiến trình (IPC) & Mô hình Shared Memory",
+  "dinh_nghia": "Các tiến trình cộng tác không thể tự liên lạc trực tiếp mà phải thông qua cơ chế IPC của HĐH gồm 2 mô hình chính: Shared Memory và Message Passing. Trong mô hình Shared Memory (Vùng nhớ chia sẻ), các tiến trình thiết lập một vùng nhớ dùng chung trong không gian địa chỉ để đọc/ghi dữ liệu trực tiếp với tốc độ cao sau khi thiết lập xong.",
+  "kt": "KT3.6"
+ },
+ {
+  "ma": "GK48",
+  "ten": "Mô hình truyền thông điệp (Message Passing: Direct & Indirect / Mailbox)",
+  "dinh_nghia": "Mô hình IPC trong đó các tiến trình trao đổi dữ liệu qua các thông điệp (send(), receive()) do nhân HĐH quản lý mà không cần chia sẻ không gian địa chỉ. Gồm 2 hình thức: (1) Giao tiếp trực tiếp (Direct communication): định danh rõ tên tiến trình gửi/nhận; (2) Giao tiếp gián tiếp (Indirect communication): gửi và nhận thông điệp thông qua hộp thư (mailbox) hoặc cổng (port) / hàng đợi thông điệp (message queue).",
+  "kt": "KT3.6"
+ },
+ {
+  "ma": "GK49",
+  "ten": "Tiểu trình (Thread) & Thành phần dùng chung vs dùng riêng",
+  "dinh_nghia": "Tiểu trình (Thread) là đơn vị cơ bản sử dụng CPU trong một tiến trình đa luồng. Các tiểu trình trong cùng một tiến trình chia sẻ chung: Code section, Data section và các tài nguyên của hệ điều hành (OS resources như tập tin mở - open files, tín hiệu - signals); nhưng sở hữu riêng: Thread ID, Bộ đếm chương trình (Program Counter), Tập thanh ghi (Registers) và Ngăn xếp (Stack).",
+  "kt": "KT3.7"
+ },
+ {
+  "ma": "GK50",
+  "ten": "Các mô hình đa tiểu trình (Multithreading Models)",
+  "dinh_nghia": "Có 3 mô hình ánh xạ giữa tiểu trình mức người dùng (user threads) và tiểu trình mức hạt nhân (kernel threads): (1) Many-to-One: nhiều user threads ánh xạ vào 1 kernel thread; (2) One-to-One: mỗi user thread ánh xạ tương ứng với 1 kernel thread; (3) Many-to-Many: nhiều user threads được ghép kênh vào số lượng kernel threads nhỏ hơn hoặc bằng. (Không tồn tại mô hình One-to-Many).",
+  "kt": "KT3.7"
+ },
+ {
+  "ma": "GK52",
+  "ten": "Hai yếu tố của giải thuật định thời: Chế độ quyết định & Hàm lựa chọn",
+  "dinh_nghia": "Mọi giải thuật định thời CPU đều được xác định bởi 2 yếu tố: (1) Chế độ quyết định (Decision mode): quy định thời điểm thực hiện việc chọn lựa định thời (trưng dụng hoặc không trưng dụng); (2) Hàm lựa chọn (Selection function): quy định cách thức chọn tiến trình nào trong hàng đợi ready để cấp phát CPU tiếp theo.",
+  "kt": "KT4.3"
+ },
+ {
+  "ma": "GK53",
+  "ten": "Chế độ quyết định không trưng dụng (Non-preemptive Scheduling)",
+  "dinh_nghia": "Khi một tiến trình được cấp phát CPU (trạng thái Running), nó sẽ giữ CPU và thực thi liên tục cho đến khi tự nguyện giải phóng CPU do kết thúc (Running -> Terminated) hoặc chuyển sang chờ I/O / sự kiện (Running -> Waiting). Hàm chọn lựa KHÔNG được gọi khi tiến trình chuyển Running -> Ready hay Waiting -> Ready. Chi phí chuyển ngữ cảnh thấp nhưng thời gian đáp ứng kém.",
+  "kt": "KT4.3"
+ },
+ {
+  "ma": "GK54",
+  "ten": "Chế độ quyết định trưng dụng (Preemptive Scheduling)",
+  "dinh_nghia": "Tiến trình đang thực thi (trạng thái Running) có thể bị HĐH ngắt nửa chừng (trưng dụng CPU) và đưa trở về trạng thái Ready (ví dụ khi hết quantum time hoặc khi có tiến trình mới đến có độ ưu tiên cao hơn / thời gian còn lại ngắn hơn). Đánh đổi chi phí chuyển ngữ cảnh cao hơn để đạt được thời gian đáp ứng nhanh hơn.",
+  "kt": "KT4.3"
+ },
+ {
+  "ma": "GK55",
+  "ten": "Tiêu chuẩn định thời hướng hệ thống (System-oriented Criteria)",
+  "dinh_nghia": "Các chỉ số đánh giá hiệu quả định thời dưới góc độ tối ưu hóa tài nguyên hệ thống: (1) Hiệu suất sử dụng CPU (CPU Utilization): tỉ lệ phần trăm thời gian CPU bận thực thi tiến trình — mục tiêu là cực đại; (2) Thông lượng (Throughput): số lượng tiến trình hoàn tất công việc trong một đơn vị thời gian — mục tiêu là cực đại.",
+  "kt": "KT4.2"
+ },
+ {
+  "ma": "GK56",
+  "ten": "Tiêu chuẩn định thời hướng người dùng (User-oriented Criteria)",
+  "dinh_nghia": "Các chỉ số đánh giá trải nghiệm thực thi của từng tiến trình (mục tiêu đều là cực tiểu): (1) Thời gian hoàn thành / lưu lại trong hệ thống (Turnaround time = Completion time - Arrival time); (2) Thời gian chờ (Waiting time = tổng thời gian tiến trình đợi trong hàng đợi ready = Turnaround time - Burst time); (3) Thời gian đáp ứng (Response time = thời điểm tiến trình được cấp CPU lần đầu tiên - Arrival time).",
+  "kt": "KT4.2"
+ },
+ {
+  "ma": "GK57",
+  "ten": "Hiện tượng đói tài nguyên (Starvation / Indefinite Blocking)",
+  "dinh_nghia": "Tình trạng một tiến trình sẵn sàng chạy nhưng phải chờ đợi vô hạn định trong hàng đợi ready và có thể không bao giờ được cấp phát CPU do các tiến trình khác có độ ưu tiên cao hơn hoặc thời gian thực thi ngắn hơn liên tục xuất hiện. Xảy ra ở Priority Scheduling, SJF và SRTF; không xảy ra ở FCFS, Round Robin và HRRN.",
+  "kt": "KT4.6"
+ },
+ {
+  "ma": "GK58",
+  "ten": "Giải thuật FCFS (First-Come, First-Served)",
+  "dinh_nghia": "Giải thuật định thời không trưng dụng đơn giản nhất: tiến trình nào yêu cầu CPU trước (Arrival time nhỏ hơn) sẽ được cấp phát CPU trước. Hàng đợi ready được quản lý theo cấu trúc FIFO (First In, First Out). Không gây starvation nhưng có thể gây hiệu ứng hộ tống (convoy effect) làm thời gian chờ trung bình lớn.",
+  "kt": "KT4.4"
+ },
+ {
+  "ma": "GK59",
+  "ten": "Giải thuật SJF (Shortest-Job-First - Không trưng dụng)",
+  "dinh_nghia": "Giải thuật định thời sử dụng độ ưu tiên với độ ưu tiên được xác định bởi thời gian sử dụng CPU dự đoán tiếp theo (predicted next CPU burst): tiến trình có CPU burst ngắn nhất sẽ được cấp CPU trước. Ở chế độ không trưng dụng, khi tiến trình đã nhận CPU thì chạy cho đến khi kết thúc hoặc chờ I/O. Tối ưu thời gian chờ trung bình nhưng có thể gây starvation cho tiến trình dài.",
+  "kt": "KT4.5"
+ },
+ {
+  "ma": "GK60",
+  "ten": "Giải thuật SRTF (Shortest-Remaining-Time-First)",
+  "dinh_nghia": "Là phiên bản trưng dụng (preemptive) của giải thuật SJF. Khi có một tiến trình mới xuất hiện trong ready queue với CPU burst nhỏ hơn thời gian yêu cầu còn lại (remaining time) của tiến trình đang thực thi, tiến trình đang chạy sẽ bị dừng lại (trưng dụng) và CPU được chuyển cho tiến trình mới. Có thể gây starvation.",
+  "kt": "KT4.5"
+ },
+ {
+  "ma": "GK61",
+  "ten": "Giải thuật định thời theo độ ưu tiên (Priority Scheduling)",
+  "dinh_nghia": "Mỗi tiến trình được gán một giá trị độ ưu tiên (priority), CPU được cấp cho tiến trình có độ ưu tiên cao nhất (quy ước số nhỏ là ưu tiên cao, ví dụ 1 > 2 > 3...). Có thể thực hiện theo chế độ trưng dụng (Preemptive Priority) hoặc không trưng dụng (Non-preemptive Priority). Nhược điểm chính là gây đói tài nguyên (starvation) cho tiến trình ưu tiên thấp (khắc phục bằng kỹ thuật lão hóa - aging).",
+  "kt": "KT4.6"
+ },
+ {
+  "ma": "GK62",
+  "ten": "Giải thuật Round Robin (RR) & Thời lượng Quantum (Time Quantum)",
+  "dinh_nghia": "Giải thuật định thời trưng dụng thiết kế cho hệ thống chia sẻ thời gian, giả định ngầm mọi tiến trình có tầm quan trọng ngang nhau (không hỗ trợ độ ưu tiên trực tiếp). Mỗi tiến trình được cấp CPU tối đa một khoảng thời gian nhỏ gọi là time quantum (q). Ảnh hưởng của q: nếu q quá lớn, RR suy biến thành FCFS; nếu q quá nhỏ, thời gian đáp ứng nhanh nhưng số lần chuyển ngữ cảnh tăng mạnh làm tăng phí tổn HĐH (OS overhead) và giảm throughput. Thời gian đáp ứng tốt nhưng thời gian hoàn thành trung bình thường lớn.",
+  "kt": "KT4.7"
+ },
+ {
+  "ma": "GK63",
+  "ten": "Công thức chặn trên thời gian chờ trong Round Robin",
+  "dinh_nghia": "Nếu có n tiến trình trong hàng đợi ready và thời lượng quantum là q, thì không có tiến trình nào phải chờ đợi quá (n-1)×q đơn vị thời gian trước khi nhận được CPU (hoặc được đáp ứng).",
+  "kt": "KT4.7"
+ },
+ {
+  "ma": "GK64",
+  "ten": "Giải thuật HRRN (Highest Response Ratio Next)",
+  "dinh_nghia": "Giải thuật định thời không trưng dụng lựa chọn tiến trình có giá trị Response ratio (Tỉ số đáp ứng) lớn nhất để thực thi tiếp theo. Công thức: ResponseRatio=(W+S)/S=1+W/S (với W là thời gian đã chờ, S là thời gian phục vụ/burst time). HRRN vừa ưu tiên tiến trình ngắn (S nhỏ), vừa tăng dần độ ưu tiên của tiến trình dài theo thời gian chờ (W tăng), nên khắc phục được starvation.",
+  "kt": "KT4.8"
+ },
+ {
+  "ma": "GK65",
+  "ten": "Giải thuật Hàng đợi đa mức (Multilevel Queue - MLQ)",
+  "dinh_nghia": "Giải thuật phân chia hàng đợi ready thành nhiều hàng đợi riêng biệt theo loại tiến trình (ví dụ: foreground tương tác và background xử lý theo lô). Mỗi hàng đợi có giải thuật định thời riêng và có sự định thời giữa các hàng đợi, nhưng tiến trình được gán cố định vào một hàng đợi ngay từ đầu và không được phép di chuyển giữa các hàng đợi.",
+  "kt": "KT4.9"
+ },
+ {
+  "ma": "GK66",
+  "ten": "Giải thuật Hàng đợi đa mức phản hồi (Multilevel Feedback Queue - MLFQ)",
+  "dinh_nghia": "Giải thuật mở rộng từ Multilevel Queue bằng cách bổ sung cơ chế phản hồi (feedback), cho phép tiến trình di chuyển qua lại giữa các hàng đợi khác nhau dựa trên hành vi sử dụng CPU (hạ cấp tiến trình ngốn nhiều CPU xuống hàng đợi ưu tiên thấp hơn, hoặc nâng cấp tiến trình chờ quá lâu lên hàng đợi ưu tiên cao hơn qua cơ chế aging).",
+  "kt": "KT4.9"
+ },
+ {
+  "ma": "CK1",
+  "ten": "Tranh đua dữ liệu (Race Condition)",
+  "dinh_nghia": "Hiện tượng xảy ra khi nhiều tiến trình/tiểu trình cùng truy cập và thao tác đồng thời lên dữ liệu chia sẻ, kết quả cuối cùng phụ thuộc vào thứ tự thực thi của các lệnh, gây ra sự không nhất quán dữ liệu (data inconsistency).",
+  "kt": "KT5.1"
+ },
+ {
+  "ma": "CK2",
+  "ten": "Vùng tranh chấp / Miền găng (Critical Section) & Vùng còn lại (Remainder Section)",
+  "dinh_nghia": "Critical section: Đoạn mã trong tiến trình chứa các thao tác truy xuất/cập nhật lên tài nguyên hoặc dữ liệu chia sẻ. Remainder section: Phần mã còn lại của tiến trình nằm ngoài vùng tranh chấp (và entry/exit section).",
+  "kt": "KT5.1"
+ },
+ {
+  "ma": "CK3",
+  "ten": "3 Yêu cầu của lời giải vùng tranh chấp",
+  "dinh_nghia": "Gồm: (1) Loại trừ tương hỗ (Mutual Exclusion): Khi tiến trình P thực thi trong vùng tranh chấp của nó thì không có tiến trình Q nào khác thực thi trong vùng tranh chấp; (2) Tiến triển (Progress): Tiến trình tạm dừng ở remainder section không được ngăn cản tiến trình khác vào vùng tranh chấp; (3) Chờ đợi có giới hạn (Bounded Waiting): Giới hạn số lần các tiến trình khác vào vùng tranh chấp sau khi một tiến trình đã yêu cầu (tránh starvation). (Không yêu cầu tiến trình từ bỏ CPU khi vào vùng tranh chấp).",
+  "kt": "KT5.2"
+ },
+ {
+  "ma": "CK4",
+  "ten": "Phân loại nhóm giải pháp đồng bộ: Busy Waiting vs Sleep & Wakeup",
+  "dinh_nghia": "Busy Waiting (Spinlock): Tiến trình tiếp tục chiếm CPU để lặp kiểm tra điều kiện khi chưa được vào vùng tranh chấp; chia thành Phần mềm (Peterson, cấm ngắt) và Phần cứng (TestAndSet, Swap). Sleep & Wakeup: Tiến trình tự nguyện từ bỏ CPU (block/sleep) khi chưa được vào vùng tranh chấp và được đánh thức (wakeup) khi tiến trình khác rời vùng tranh chấp; cần sự hỗ trợ của hệ điều hành (Semaphore, Monitor).",
+  "kt": "KT5.9"
+ },
+ {
+  "ma": "CK5",
+  "ten": "Cấm ngắt (Disable Interrupts)",
+  "dinh_nghia": "Giải pháp đồng bộ Busy waiting, slide xếp vào nhóm phần mềm. Trên hệ thống đơn bộ xử lý đảm bảo loại trừ tương hỗ bằng cách ngăn chuyển ngữ cảnh; KHÔNG đảm bảo loại trừ tương hỗ trên hệ thống đa bộ xử lý (do các CPU khác vẫn thực thi song song).",
+  "kt": "KT5.4"
+ },
+ {
+  "ma": "CK6",
+  "ten": "Giải thuật Peterson & Memory Barrier",
+  "dinh_nghia": "Giải pháp đồng bộ Busy waiting sử dụng phần mềm (cho 2 tiến trình), kết hợp biến cờ hiệu (flag[]) và biến kiểm tra luân phiên (turn). Thỏa mãn cả 3 yêu cầu (bao gồm Bounded Waiting). Trên kiến trúc máy tính hiện đại, vi xử lý/trình biên dịch có thể sắp xếp lại lệnh (instruction reordering) làm Peterson chạy sai → cần công cụ Memory barrier để khắc phục.",
+  "kt": "KT5.3"
+ },
+ {
+  "ma": "CK8",
+  "ten": "Lệnh phần cứng nguyên tử TestAndSet() & Khóa Mutex",
+  "dinh_nghia": "TestAndSet(&lock): Lệnh phần cứng nguyên tử (atomic) thuộc nhóm Busy waiting phần cứng; đảm bảo loại trừ tương hỗ (tối đa 1 tiến trình vào miền găng) nhưng KHÔNG đảm bảo Bounded Waiting (có thể gây starvation). Khóa Mutex (acquire(), release()): Công cụ đồng bộ cấp cao đơn giản nhất; các thao tác phải thực hiện nguyên tử, có thể gây busy waiting (spinlock). Trong C/POSIX, thư viện sử dụng là <pthread.h>.",
+  "kt": "KT5.4"
+ },
+ {
+  "ma": "CK8",
+  "ten": "Lệnh phần cứng nguyên tử TestAndSet() & Khóa Mutex",
+  "dinh_nghia": "TestAndSet(&lock): Lệnh phần cứng nguyên tử (atomic) thuộc nhóm Busy waiting phần cứng; đảm bảo loại trừ tương hỗ (tối đa 1 tiến trình vào miền găng) nhưng KHÔNG đảm bảo Bounded Waiting (có thể gây starvation). Khóa Mutex (acquire(), release()): Công cụ đồng bộ cấp cao đơn giản nhất; các thao tác phải thực hiện nguyên tử, có thể gây busy waiting (spinlock). Trong C/POSIX, thư viện sử dụng là <pthread.h>.",
+  "kt": "KT5.5"
+ },
+ {
+  "ma": "CK9",
+  "ten": "Các bài toán đồng bộ kinh điển (Bounded-Buffer, Readers-Writers, Dining-Philosophers)",
+  "dinh_nghia": "• Bounded-Buffer (Producer-Consumer): Dùng 3 semaphore: mutex = 1 (loại trừ tương hỗ khi thao tác buffer/biến count), empty = n (số ô trống), full = 0 (số ô đầy). Thiếu mutex sẽ vi phạm loại trừ tương hỗ. • Readers-Writers: Dùng mutex = 1 (bảo vệ biến readcount) và wrt = 1 (loại trừ tương hỗ cho Writer và Reader đầu tiên/cuối cùng). Khi 1 Writer đang ghi, W_{1} và n Reader cùng đến thì W_{1} và R_{0} nằm ở hàng đợi wrt, còn R_{1}...R_{n-1}nằm ở hàng đợi mutex. • Dining-Philosophers: Có thể tránh deadlock bằng cách: cho tối đa 4 triết gia ngồi bàn 5 ghế, chỉ cầm đũa khi cả 2 chiếc sẵn sàng (vẫn có thể gây starvation), hoặc giải pháp bất đối xứng (triết gia lẻ cầm trái trước, chẵn cầm phải trước).",
+  "kt": "KT5.8"
+ },
+ {
+  "ma": "CK10",
+  "ten": "Monitor, Biến điều kiện (Condition Variable) & Critical Region",
+  "dinh_nghia": "Monitor: Kiểu dữ liệu trừu tượng cấp cao gồm: các biến dữ liệu cục bộ, một hoặc nhiều thủ tục (procedures), đoạn code khởi tạo và các biến điều kiện cục bộ (chỉ được truy cập từ bên trong monitor). Tại 1 thời điểm chỉ có 1 tiến trình hoạt động trong monitor. Condition Variable (x): Chỉ thao tác qua x.wait() (chuyển tiến trình vào hàng đợi của x và nhả khóa monitor) và x.signal() (đánh thức 1 tiến trình đang đợi trên x). Critical Region: Cấu trúc region v when B do S; đảm bảo trong khi S thực thi trên biến chia sẻ v, không tiến trình nào khác được truy xuất v.",
+  "kt": "KT5.7"
+ },
+ {
+  "ma": "CK11",
+  "ten": "Khái niệm Deadlock & 4 Điều kiện cần (Coffman Conditions)",
+  "dinh_nghia": "Deadlock: Tình trạng một nhóm tiến trình bị chặn vô hạn vì mỗi tiến trình đều giữ tài nguyên và chờ một sự kiện/tài nguyên do tiến trình khác trong nhóm nắm giữ. 4 điều kiện cần (phải xảy ra đồng thời cả 4): (1) Loại trừ tương hỗ (Mutual exclusion): ít nhất 1 tài nguyên giữ ở chế độ không chia sẻ; (2) Giữ và chờ (Hold and wait): tiến trình giữ ít nhất 1 tài nguyên và đợi thêm tài nguyên khác đang bị giữ; (3) Không trưng dụng (No preemption): tài nguyên không thể bị tước đoạt cưỡng bức mà chỉ do tiến trình đang giữ tự nguyện trả lại; (4) Chờ đợi vòng tròn (Circular wait): tồn tại chu trình đợi tài nguyên giữa các tiến trình.",
+  "kt": "KT6.1"
+ },
+ {
+  "ma": "CK12",
+  "ten": "Đồ thị cấp phát tài nguyên (Resource-Allocation Graph - RAG) & Đồ thị Wait-For",
+  "dinh_nghia": "RAG: Đồ thị có hướng gồm 2 tập đỉnh (Tiến trình P_{i} và Loại tài nguyên R_{j}) và 2 tập cạnh: cạnh yêu cầu (P_{i}→R_{j}) và cạnh cấp phát (R_{j}→P_{i}). Quy tắc: Không có chu trình ⇒ Chắc chắn không deadlock; Có chu trình và mỗi R_{j} chỉ có 1 thực thể ⇒ Chắc chắn có deadlock; Có chu trình và R_{j} có nhiều thực thể ⇒ Có thể có hoặc không (điều kiện cần, chưa đủ). Đồ thị Wait-For: Suy biến từ RAG bằng cách bỏ đỉnh tài nguyên (chỉ dùng khi mỗi tài nguyên có 1 thực thể); đỉnh là tiến trình, cạnh P_{i}→P_{j} nghĩa là P_{i} đang chờ tài nguyên từ P_{j}. Có chu trình ⇔ Chắc chắn có deadlock. Thời gian phát hiện chu trình: O(n^{2}) (đề CK HK1 23-24 C23 kiểm tra phát biểu sai O(n^{3})).",
+  "kt": "KT6.2"
+ },
+ {
+  "ma": "CK12",
+  "ten": "Đồ thị cấp phát tài nguyên (Resource-Allocation Graph - RAG) & Đồ thị Wait-For",
+  "dinh_nghia": "RAG: Đồ thị có hướng gồm 2 tập đỉnh (Tiến trình P_{i} và Loại tài nguyên R_{j}) và 2 tập cạnh: cạnh yêu cầu (P_{i}→R_{j}) và cạnh cấp phát (R_{j}→P_{i}). Quy tắc: Không có chu trình ⇒ Chắc chắn không deadlock; Có chu trình và mỗi R_{j} chỉ có 1 thực thể ⇒ Chắc chắn có deadlock; Có chu trình và R_{j} có nhiều thực thể ⇒ Có thể có hoặc không (điều kiện cần, chưa đủ). Đồ thị Wait-For: Suy biến từ RAG bằng cách bỏ đỉnh tài nguyên (chỉ dùng khi mỗi tài nguyên có 1 thực thể); đỉnh là tiến trình, cạnh P_{i}→P_{j} nghĩa là P_{i} đang chờ tài nguyên từ P_{j}. Có chu trình ⇔ Chắc chắn có deadlock. Thời gian phát hiện chu trình: O(n^{2}) (đề CK HK1 23-24 C23 kiểm tra phát biểu sai O(n^{3})).",
+  "kt": "KT6.5"
+ },
+ {
+  "ma": "CK13",
+  "ten": "Ngăn ngừa Deadlock (Deadlock Prevention)",
+  "dinh_nghia": "Phương pháp đảm bảo ít nhất một trong 4 điều kiện cần của deadlock không bao giờ xảy ra (ví dụ: phá vỡ Hold and wait bằng cách bắt buộc yêu cầu toàn bộ tài nguyên một lần; phá vỡ Circular wait bằng cách gán thứ tự tăng dần cho các loại tài nguyên). Nhược điểm: hiệu suất sử dụng tài nguyên thấp.",
+  "kt": "KT6.3"
+ },
+ {
+  "ma": "CK14",
+  "ten": "Tránh Deadlock (Deadlock Avoidance) & Giải thuật Banker",
+  "dinh_nghia": "Yêu cầu mỗi tiến trình khai báo trước số lượng tối đa (Max) từng loại tài nguyên cần dùng. Hệ thống kiểm tra trạng thái cấp phát tài nguyên (dựa trên 3 yếu tố: Available, Allocation, Max) để luôn giữ hệ thống ở trạng thái an toàn (Safe state) — tức tồn tại ít nhất một chuỗi an toàn (Safe sequence) <P_{i1}, P_{i2}, ...,P_{in}. Lưu ý: Trạng thái an toàn ⇒ Không deadlock; Trạng thái không an toàn (Unsafe) ⇒ Có thể dẫn đến deadlock (không chắc chắn). Dùng Giải thuật Banker khi tài nguyên có nhiều thực thể.",
+  "kt": "KT6.4"
+ },
+ {
+  "ma": "CK15",
+  "ten": "Phát hiện và Phục hồi Deadlock (Deadlock Detection & Recovery)",
+  "dinh_nghia": "Cho phép deadlock xảy ra, chạy giải thuật phát hiện (Wait-for graph hoặc ma trận Request/Allocation/Available), sau đó phục hồi bằng các cách: (1) Chấm dứt tiến trình (Process termination) (chấm dứt toàn bộ tiến trình bị deadlock hoặc chấm dứt lần lượt từng tiến trình đến khi hết chu trình), (2) Thu hồi/lấy lại tài nguyên (Resource preemption) từ một hay nhiều tiến trình, (3) Báo cho người vận hành (Operator) xử lý thủ công. (Không dùng giải thuật Banker hay cung cấp thêm tài nguyên vật lý để phục hồi).",
+  "kt": "KT6.5"
+ },
+ {
+  "ma": "CK15",
+  "ten": "Phát hiện và Phục hồi Deadlock (Deadlock Detection & Recovery)",
+  "dinh_nghia": "Cho phép deadlock xảy ra, chạy giải thuật phát hiện (Wait-for graph hoặc ma trận Request/Allocation/Available), sau đó phục hồi bằng các cách: (1) Chấm dứt tiến trình (Process termination) (chấm dứt toàn bộ tiến trình bị deadlock hoặc chấm dứt lần lượt từng tiến trình đến khi hết chu trình), (2) Thu hồi/lấy lại tài nguyên (Resource preemption) từ một hay nhiều tiến trình, (3) Báo cho người vận hành (Operator) xử lý thủ công. (Không dùng giải thuật Banker hay cung cấp thêm tài nguyên vật lý để phục hồi).",
+  "kt": "KT6.6"
+ },
+ {
+  "ma": "CK16",
+  "ten": "Các loại địa chỉ bộ nhớ (Logical/Virtual vs Physical/Absolute, Relative)",
+  "dinh_nghia": "Địa chỉ luận lý / Địa chỉ ảo (Logical / Virtual address): Địa chỉ do CPU sinh ra trong quá trình thực thi chương trình. Địa chỉ vật lý / Địa chỉ thực / Địa chỉ tuyệt đối (Physical / Real / Absolute address): Địa chỉ thực tế trên thanh nhớ vật lý (MAR). Địa chỉ tương đối (Relative address): Địa chỉ biểu diễn dưới dạng độ lệch so với một điểm mốc (ví dụ: \"18 byte so với vị trí bắt đầu chương trình\").",
+  "kt": "KT7.1"
+ },
+ {
+  "ma": "CK17",
+  "ten": "Các thời điểm chuyển đổi địa chỉ (Address Binding)",
+  "dinh_nghia": "Địa chỉ lệnh và dữ liệu được ánh xạ thành địa chỉ thực tại 3 thời điểm: (1) Compile time (tạo mã tuyệt đối; khuyết điểm: phải biên dịch lại nếu thay đổi địa chỉ nạp); (2) Load time (tạo mã tái định vị; phải nạp lại nếu đổi địa chỉ nền); (3) Execution time (trì hoãn ánh xạ đến lúc chạy nhờ phần cứng MMU, cho phép tiến trình di chuyển trong bộ nhớ khi chạy).",
+  "kt": "KT7.2"
+ },
+ {
+  "ma": "CK18",
+  "ten": "Nạp động (Dynamic Loading) vs Liên kết tĩnh / động (Static vs Dynamic Linking)",
+  "dinh_nghia": "Dynamic loading: Một thủ tục/hàm chỉ được nạp vào bộ nhớ chính khi nó được gọi đến (tiết kiệm bộ nhớ). Static linking: Thư viện hệ thống được ghép trực tiếp vào file thực thi trước khi tạo xong load module. Dynamic linking: Quá trình liên kết đến thư viện ngoài (external module/DLL) được trì hoãn đến thời điểm thực thi (sau khi tạo xong load module), dùng đoạn mã đại diện (stub).",
+  "kt": "KT7.2"
+ },
+ {
+  "ma": "CK19",
+  "ten": "Không gian tráo đổi (Swap Space)",
+  "dinh_nghia": "Vùng không gian trên bộ nhớ phụ (đĩa) dùng để chứa phần bộ nhớ của các tiến trình được lấy ra từ bộ nhớ chính (swap out) khi tạm ngưng/thiếu RAM, và nạp lại (swap in) khi tiếp tục thực thi.",
+  "kt": "KT8.1"
+ },
+ {
+  "ma": "CK20",
+  "ten": "Cấp phát bộ nhớ liên tục & Các giải thuật chọn vùng trống (First-fit, Next-fit, Best-fit)",
+  "dinh_nghia": "Phân chia bộ nhớ thành phân vùng cố định (Fixed partitioning) hoặc phân vùng động (Dynamic partitioning). Các giải thuật tìm lỗ trống (hole) có kích thước ≥ yêu cầu: • First-fit: Quét từ đầu danh sách bộ nhớ và chọn vùng trống đầu tiên đủ lớn. • Next-fit: Bắt đầu quét từ vị trí con trỏ hiện tại (nơi cấp phát lần trước, duyệt vòng tròn) và chọn vùng trống đầu tiên đủ lớn. • Best-fit: Duyệt toàn bộ danh sách để chọn vùng trống đủ lớn có kích thước nhỏ nhất (dư thừa ít nhất).",
+  "kt": "KT7.4"
+ },
+ {
+  "ma": "CK21",
+  "ten": "Phân mảnh ngoại (External Fragmentation), Phân mảnh nội (Internal Fragmentation) & Kết khối (Compaction)",
+  "dinh_nghia": "Phân mảnh ngoại: Tổng kích thước các vùng nhớ trống đủ để thỏa mãn yêu cầu cấp phát nhưng các vùng này không nằm liên tục nhau (xảy ra ở phân vùng động; khắc phục bằng cơ chế kết khối - Compaction hoặc phân trang). Phân mảnh nội: Vùng nhớ được cấp phát cho tiến trình hơi lớn hơn kích thước thực tế tiến trình cần, phần dư bên trong không dùng đến (xảy ra ở phân vùng cố định và phân trang ở trang cuối cùng).",
+  "kt": "KT7.3"
+ },
+ {
+  "ma": "CK22",
+  "ten": "Kỹ thuật Phân trang (Paging) & Bảng phân trang (Page Table)",
+  "dinh_nghia": "Chia bộ nhớ vật lý thành các khối kích thước cố định gọi là khung trang (frame) và bộ nhớ luận lý thành các khối cùng kích thước gọi là trang (page) (loại bỏ phân mảnh ngoại, chỉ có phân mảnh nội ở trang cuối). Địa chỉ luận lý gồm <p, d> ( p: chỉ số trang, d: độ dời offset). Dùng Bảng phân trang (Page Table) (mỗi tiến trình có 1 bảng) để ánh xạ trang p sang khung trang f; địa chỉ vật lý =f×Page\\_Size+d. Kích thước bảng trang được xác định bởi thanh ghi PTLR (Page-Table Length Register), địa chỉ nền bảng trang lưu ở PTBR (Page-Table Base Register).",
+  "kt": "KT7.5"
+ },
+ {
+  "ma": "CK22",
+  "ten": "Kỹ thuật Phân trang (Paging) & Bảng phân trang (Page Table)",
+  "dinh_nghia": "Chia bộ nhớ vật lý thành các khối kích thước cố định gọi là khung trang (frame) và bộ nhớ luận lý thành các khối cùng kích thước gọi là trang (page) (loại bỏ phân mảnh ngoại, chỉ có phân mảnh nội ở trang cuối). Địa chỉ luận lý gồm <p, d> ( p: chỉ số trang, d: độ dời offset). Dùng Bảng phân trang (Page Table) (mỗi tiến trình có 1 bảng) để ánh xạ trang p sang khung trang f; địa chỉ vật lý =f×Page\\_Size+d. Kích thước bảng trang được xác định bởi thanh ghi PTLR (Page-Table Length Register), địa chỉ nền bảng trang lưu ở PTBR (Page-Table Base Register).",
+  "kt": "KT7.6"
+ },
+ {
+  "ma": "CK23",
+  "ten": "Bộ đệm dịch địa chỉ nhanh (TLB - Translation Look-aside Buffer) & EAT",
+  "dinh_nghia": "Bộ nhớ kết hợp phần cứng tốc độ cao lưu trữ một phần bảng phân trang để tăng tốc ánh xạ địa chỉ. Tỉ lệ tìm thấy trang trong TLB gọi là Hit ratio ( α), thời gian tìm trong TLB là ε, thời gian 1 chu kỳ truy xuất bộ nhớ chính là x. • Nếu TLB hit (xác suất α): tốn ε+x. • Nếu TLB miss (xác suất 1-α): tốn ε+2x (1 lần đọc page table trong RAM + 1 lần đọc dữ liệu). Công thức thời gian truy xuất hiệu dụng: EAT=α(ε+x)+(1-α(ε+2x)=ε+(2-α)x",
+  "kt": "KT7.7"
+ },
+ {
+  "ma": "CK25",
+  "ten": "Khái niệm Bộ nhớ ảo, Điều kiện cài đặt & Phân trang theo yêu cầu (Demand Paging)",
+  "dinh_nghia": "Bộ nhớ ảo: Kỹ thuật cho phép thực thi tiến trình mà không cần nạp toàn bộ tiến trình vào bộ nhớ vật lý (cho phép chạy tiến trình có kích thước lớn hơn bộ nhớ thực, tăng số lượng tiến trình trong RAM, giảm nhẹ công việc lập trình viên; nhược điểm: tốc độ truy xuất chậm hơn do lỗi trang). Điều kiện cần: (1) Phần cứng MMU hỗ trợ phân trang (paging) và/hoặc phân đoạn (segmentation); (2) HĐH quản lý được sự di chuyển trang/đoạn giữa bộ nhớ chính và bộ nhớ thứ cấp. (Không yêu cầu bộ nhớ phụ lớn hơn RAM hay kích thước tiến trình cố định). Cài đặt phổ biến bằng Demand Paging (chỉ nạp trang vào RAM khi có yêu cầu truy xuất; dùng bit valid-invalid trong page table).",
+  "kt": "KT8.1"
+ },
+ {
+  "ma": "CK25",
+  "ten": "Khái niệm Bộ nhớ ảo, Điều kiện cài đặt & Phân trang theo yêu cầu (Demand Paging)",
+  "dinh_nghia": "Bộ nhớ ảo: Kỹ thuật cho phép thực thi tiến trình mà không cần nạp toàn bộ tiến trình vào bộ nhớ vật lý (cho phép chạy tiến trình có kích thước lớn hơn bộ nhớ thực, tăng số lượng tiến trình trong RAM, giảm nhẹ công việc lập trình viên; nhược điểm: tốc độ truy xuất chậm hơn do lỗi trang). Điều kiện cần: (1) Phần cứng MMU hỗ trợ phân trang (paging) và/hoặc phân đoạn (segmentation); (2) HĐH quản lý được sự di chuyển trang/đoạn giữa bộ nhớ chính và bộ nhớ thứ cấp. (Không yêu cầu bộ nhớ phụ lớn hơn RAM hay kích thước tiến trình cố định). Cài đặt phổ biến bằng Demand Paging (chỉ nạp trang vào RAM khi có yêu cầu truy xuất; dùng bit valid-invalid trong page table).",
+  "kt": "KT8.2"
+ },
+ {
+  "ma": "CK26",
+  "ten": "Lỗi trang (Page Fault) & Các giải thuật thay thế trang (FIFO, OPT, LRU)",
+  "dinh_nghia": "Page fault: Xảy ra khi tiến trình truy xuất một trang hiện chưa nằm trong bộ nhớ vật lý (bit invalid). Mục tiêu các giải thuật thay thế trang: tối thiểu hóa số lỗi trang bằng cách chọn trang hy sinh (victim page) tối ưu: • FIFO: Thay thế trang được nạp vào bộ nhớ sớm nhất (lâu đời nhất). • OPT (Optimal): Thay thế trang sẽ không được sử dụng trong khoảng thời gian lâu nhất ở tương lai (tối ưu lý thuyết nhưng khó cài đặt thực tế). • LRU (Least Recently Used): Thay thế trang lâu nhất chưa được sử dụng trong quá khứ (dựa vào thời điểm trang đã được dùng gần nhất).",
+  "kt": "KT8.2"
+ },
+ {
+  "ma": "CK26",
+  "ten": "Lỗi trang (Page Fault) & Các giải thuật thay thế trang (FIFO, OPT, LRU)",
+  "dinh_nghia": "Page fault: Xảy ra khi tiến trình truy xuất một trang hiện chưa nằm trong bộ nhớ vật lý (bit invalid). Mục tiêu các giải thuật thay thế trang: tối thiểu hóa số lỗi trang bằng cách chọn trang hy sinh (victim page) tối ưu: • FIFO: Thay thế trang được nạp vào bộ nhớ sớm nhất (lâu đời nhất). • OPT (Optimal): Thay thế trang sẽ không được sử dụng trong khoảng thời gian lâu nhất ở tương lai (tối ưu lý thuyết nhưng khó cài đặt thực tế). • LRU (Least Recently Used): Thay thế trang lâu nhất chưa được sử dụng trong quá khứ (dựa vào thời điểm trang đã được dùng gần nhất).",
+  "kt": "KT8.3"
+ },
+ {
+  "ma": "CK27",
+  "ten": "Nghịch lý Belady (Belady's Anomaly)",
+  "dinh_nghia": "Hiện tượng nghịch lý xảy ra ở một số giải thuật thay thế trang (tiêu biểu là FIFO) khi số lượng lỗi trang (page fault) lại tăng lên mặc dù tiến trình được cấp phát nhiều khung trang (frame) hơn. (Không xảy ra ở OPT và LRU).",
+  "kt": "KT8.3"
+ },
+ {
+  "ma": "CK28",
+  "ten": "Chiến lược cấp phát khung trang (Cấp phát tĩnh vs Cấp phát động)",
+  "dinh_nghia": "Cấp phát tĩnh (Fixed allocation): Số khung trang cấp cho mỗi tiến trình là không đổi, được xác định tại thời điểm nạp (load time) (chia đều hoặc theo tỉ lệ kích thước). Cấp phát động (Variable allocation): Số khung trang cấp cho tiến trình có thể thay đổi trong lúc chạy dựa vào tỉ lệ lỗi trang (Page Fault Frequency - PFF): nếu tỉ lệ lỗi trang cao → tăng số khung trang; nếu tỉ lệ lỗi trang thấp → giảm số khung trang.",
+  "kt": "KT8.4"
+ },
+ {
+  "ma": "CK29",
+  "ten": "Hiện tượng Trì trệ (Thrashing), Nguyên lý cục bộ (Locality) & Tập làm việc (Working Set)",
+  "dinh_nghia": "Thrashing: Tình trạng trì trệ trên toàn hệ thống do tiến trình không được cấp đủ số khung trang tối thiểu cần thiết, dẫn đến hệ thống dành phần lớn thời gian để hoán chuyển trang vào/ra đĩa (page fault liên tục) thay vì thực thi lệnh. Locality: Tập các trang nhớ được tham chiếu gần nhau trong một khoảng thời gian. Working Set (\\boldsymbol{WS(Δ)}): Tập gồm các trang được tiến trình sử dụng gần đây nhất trong cửa sổ thời gian tham chiếu Δ. HĐH dựa vào kích thước tập làm việc để cấp phát đủ số frame nhằm ngăn chặn thrashing và giảm thiểu lỗi trang.",
+  "kt": "KT8.5"
+ },
+ {
+  "ma": "CK30",
+  "ten": "Phân vùng bộ nhớ vật lý trên Linux & Thành phần ảo hóa trên Windows 10",
+  "dinh_nghia": "• Linux: Bộ nhớ vật lý được chia thành 4 vùng (zones): ZONE_DMA, ZONE_DMA32, ZONE_NORMAL, ZONE_HIGHMEM (C9 tr.23). • Windows 10: Thành phần hệ thống cung cấp các chức năng ảo hóa (virtualization) ở mức phần cứng/nhân là Hyper-V Hypervisor.",
+  "kt": "KT9.1"
+ },
+ {
+  "ma": "CK30",
+  "ten": "Phân vùng bộ nhớ vật lý trên Linux & Thành phần ảo hóa trên Windows 10",
+  "dinh_nghia": "• Linux: Bộ nhớ vật lý được chia thành 4 vùng (zones): ZONE_DMA, ZONE_DMA32, ZONE_NORMAL, ZONE_HIGHMEM (C9 tr.23). • Windows 10: Thành phần hệ thống cung cấp các chức năng ảo hóa (virtualization) ở mức phần cứng/nhân là Hyper-V Hypervisor.",
+  "kt": "KT9.2"
+ },
+ {
+  "ma": "BS1",
+  "ten": "Nhân và chương trình hệ thống",
+  "dinh_nghia": "Nhân (kernel) là phần luôn chạy của hệ điều hành, quản lý và điều phối chương trình, phần cứng (C1 tr.12).",
+  "kt": "KT1.3"
+ },
+ {
+  "ma": "BS2",
+  "ten": "Semaphore",
+  "dinh_nghia": "Công cụ đồng bộ do hệ điều hành cung cấp, là một biến số nguyên chỉ truy xuất qua hai thao tác wait(S) và signal(S). Giá trị âm thì trị tuyệt đối là số tiến trình đang đợi (C5.2 tr.15, 37).",
+  "kt": "KT5.6"
+ }
+]

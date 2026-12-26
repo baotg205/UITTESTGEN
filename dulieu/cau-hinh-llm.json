@@ -1,0 +1,6 @@
+{
+  "sinh_cau": [["gemini", "gemini-3.8-flash"], ["gemini", "gemini-3.6-flash"], ["gemini", "gemini-3.5-flash-lite"], ["groq", "openai/gpt-oss-120b"], ["groq", "openai/gpt-oss-20b"]],
+  "giai_lai": [["groq", "openai/gpt-oss-120b"], ["gemini", "gemini-3.5-flash-lite"], ["gemini", "gemini-3.8-flash"], ["gemini", "gemini-3.6-flash"], ["groq", "openai/gpt-oss-20b"]],
+  "cho_toi_da_giay": 60,
+  "thu_lai_khi_qua_tai": 1
+}

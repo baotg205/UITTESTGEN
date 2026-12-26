@@ -1,0 +1,9 @@
+*.bat text eol=crlf
+*.py text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.csv -text
+*.db binary
+*.woff2 binary
+*.xlsx binary

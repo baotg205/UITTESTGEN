@@ -1,0 +1,6 @@
+-r requirements.txt
+httpx
+openpyxl
+playwright==1.63.0
+numpy
+scipy
